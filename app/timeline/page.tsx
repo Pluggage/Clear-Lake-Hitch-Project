@@ -196,7 +196,7 @@ const SPECIES: Species[] = [
     ]
   },
   {
-    id:'trout', name:'Rainbow Trout', latin:'Oncorhynchus mykiss',
+    id:'trout', name:'Coastal Rainbow Trout', latin:'Oncorhynchus mykiss irideus',
     status:'native', statusLabel:'Native, Lost from Lake',
     scores:[4,4,2,2,2,2],
     summary:'Once common in Clear Lake and its tributaries, rainbow trout essentially disappeared from the lake itself following dam construction in 1915 that blocked access to upstream spawning habitat. They persist in some tributaries above barriers but are functionally absent from the lake.',
@@ -241,18 +241,18 @@ const SPECIES: Species[] = [
     ]
   },
   {
-    id:'bass', name:'Largemouth Bass', latin:'Micropterus salmoides',
+    id:'bass', name:'Largemouth Bass', latin:'Micropterus nigricans',
     status:'introduced', statusLabel:'Introduced 1888: Dominant',
     scores:[4,5,5,5,5,5],
     summary:'Introduced in 1888 and now dominating the sport fishery and the food web. By 1960 bass comprised 42% of the commercial catch; by 1988, 67%. As apex predators, bass consume juvenile native fish and fundamentally restructured the food web that native species evolved in. Now the primary sport fish supporting Clear Lake\'s recreational fishing economy.',
     timeline:[
       {era:'Introduction', items:[
-        {y:'1888',t:'Northern largemouth bass introduced',d:'Introduced to support recreational sport fishing. They establish within years and quickly become a major predator.',tag:'warn'},
+        {y:'1888',t:'Largemouth bass introduced',d:'Introduced to support recreational sport fishing. They establish within years and quickly become a major predator.',tag:'warn'},
         {y:'1910',t:'Already supporting a strong fishery',d:'Less than 25 years after introduction, bass already support a substantial commercial and sport fishery.',tag:'neutral'},
       ]},
       {era:'Dominance', items:[
         {y:'1960',t:'42% of commercial catch',d:'Bass have become the dominant sport fish in the lake, comprising nearly half of all fish caught.',tag:'neutral'},
-        {y:'1988',t:'67% of commercial catch; Florida strain stocking continues',d:'Florida-strain largemouth bass are repeatedly stocked to enhance sport fishery size. Bass now definitively dominate the lake\'s fish assemblage as top predators.',tag:'neutral'},
+        {y:'1988',t:'67% of commercial catch; Florida bass stocking continues',d:'Florida bass are repeatedly stocked to enhance sport fishery size. Bass now definitively dominate the lake\'s fish assemblage as top predators.',tag:'neutral'},
       ]},
     ]
   },
@@ -335,6 +335,50 @@ interface TimelineEra {
 
 const timelineData: TimelineEra[] = [
   {
+    id: "era-geologic",
+    title: "Geologic Origins",
+    range: "~1.8 million to 10,000 years ago",
+    colorClass: "era-geologic",
+    dotColor: "#8a6d4b",
+    items: [
+      {
+        year: "~1.6-1.8 million years ago",
+        yearClass: "",
+        title: "The Clear Lake basin forms",
+        detail: "In the early Pleistocene, movement along the region's faults opens the basin that will come to hold Clear Lake.",
+        tags: ["geology", "Pleistocene", "lake basin"]
+      },
+      {
+        year: "At least 475,000 years ago",
+        yearClass: "",
+        title: "A shallow lake fills the upper basin",
+        detail: "A shallow lake has existed in the upper basin for at least the last 475,000 years, which makes Clear Lake one of the oldest lakes in North America.",
+        tags: ["geology", "ancient lake", "Upper Arm"]
+      },
+      {
+        year: "9,500-40,000 years ago",
+        yearClass: "",
+        title: "The Lower Arm is created",
+        detail: "The lake extends to the southeast as the Lower Arm forms. Cache Creek, the lake's outlet today, flows from this arm.",
+        tags: ["geology", "Lower Arm"]
+      },
+      {
+        year: "11,000-36,000 years ago",
+        yearClass: "",
+        title: "The Oaks Arm is created",
+        detail: "The Oaks Arm forms to the east, giving Clear Lake the three-armed shape it has now.",
+        tags: ["geology", "Oaks Arm"]
+      },
+      {
+        year: "~10,000 years ago",
+        yearClass: "",
+        title: "A landslide blocks the outlet to the Russian River",
+        detail: "A landslide immediately west of the Blue Lakes blocks the basin's outlet to the Russian River. The lake now drains through Cache Creek to the Sacramento River.",
+        tags: ["geology", "Blue Lakes", "Russian River", "Cache Creek"]
+      }
+    ]
+  },
+  {
     id: "era-indigenous",
     title: "Indigenous Era",
     range: "~12,000 BP to 1850s",
@@ -398,7 +442,7 @@ const timelineData: TimelineEra[] = [
         year: "1888",
         yearClass: "",
         title: "Largemouth bass introduced: sport fishery begins transforming the lake",
-        detail: "Northern largemouth bass are introduced to support a recreational sport fishery. They establish rapidly and become apex predators. By 1910 they already support a strong commercial fishery. Bass are aggressive predators of juvenile native fish, fundamentally changing the food web that Clear Lake hitch and other native species depend on. By 1960 largemouth bass comprise 42% of the catch; by 1988, 67%.",
+        detail: "Largemouth bass are introduced to support a recreational sport fishery. They establish rapidly and become apex predators. By 1910 they already support a strong commercial fishery. Bass are aggressive predators of juvenile native fish, fundamentally changing the food web that Clear Lake hitch and other native species depend on. By 1960 largemouth bass comprise 42% of the catch; by 1988, 67%.",
         tags: ["largemouth bass", "predation", "sport fishery"]
       },
       {
@@ -746,6 +790,8 @@ function getYearBadgeClass(yearClass: string): string {
 
 function getEraLineColor(colorClass: string): string {
   switch (colorClass) {
+    case "era-geologic":
+      return "border-l-[#8a6d4b]"
     case "era-indigenous":
       return "border-l-[#d4a830]"
     case "era-colonial":
@@ -818,7 +864,7 @@ export default function TimelinePage() {
         <div className="max-w-[900px] mx-auto relative z-10">
           <h1 className="text-2xl md:text-[2.2rem] font-bold mb-3">Clear Lake Fish History Timeline</h1>
           <p className="text-white/80 text-base leading-relaxed max-w-[680px]">
-            From 12,000 years of indigenous stewardship to the collapse of native species, told two ways: by era and by species. The full story of what was lost, what persists, and why.
+            From the formation of the lake basin, through 12,000 years of indigenous stewardship, to the collapse of native species, told two ways: by era and by species. The full story of what was lost, what persists, and why.
           </p>
           <span className="inline-block mt-4 text-xs bg-black/30 border border-white/25 rounded-full px-3.5 py-1.5 text-white/90">
             Incorporating data from Thompson et al. 2013 · USGS OFR 2025-1018 · USFWS Federal Register · CDFW surveys

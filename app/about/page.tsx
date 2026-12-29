@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 const partners: { name: string; href: string }[] = [
   { name: 'California Dept. of Fish & Wildlife (CDFW)', href: 'https://wildlife.ca.gov' },
   { name: 'USGS California Water Science Center', href: 'https://www.usgs.gov/centers/california-water-science-center' },
+  { name: 'State Water Resources Control Board', href: 'https://waterboards.ca.gov/clearlakehitch/' },
   { name: 'Lake County Water Resources Dept.', href: 'https://www.lakecountyca.gov/1450/Clear-Lake-Hitch' },
   { name: 'Robinson Rancheria of Pomo Indians', href: 'https://rrcbc-nsn.gov/' },
   { name: 'Habematolel Pomo of Upper Lake', href: 'https://www.hpultribe-nsn.gov/' },
@@ -114,7 +115,7 @@ export default function AboutPage() {
               Questions, corrections, or want to help? Send a note below. For a hitch stranded in a drying creek,
               don&apos;t wait. Call the Hitch Rescue Team at <strong className="text-foreground">(707) 263-2344</strong>.
             </p>
-            <SiteForm kind="contact" />
+            <SiteForm />
           </section>
         </div>
       </main>

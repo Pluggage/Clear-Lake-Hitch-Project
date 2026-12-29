@@ -1,16 +1,16 @@
 import Link from "next/link"
 import { Telescope, Tag, Phone, TreePine, ExternalLink } from "lucide-react"
-import { SiteForm } from "@/components/site-form"
+import { CLERC_HITCH_PROGRAM_URL, COUNTY_HITCH_PROGRAM_URL, HITCH_OBSERVATION_URL } from "@/lib/links"
 
 const involvementOptions = [
   {
     icon: Telescope,
     title: "Become a Community Scientist",
-    description: "Report Clear Lake hitch sightings during the spring spawning season (March to May). Your observations directly support the long-term population record — share one using the form below.",
-    linkText: "Report a sighting ↓",
-    href: "#report",
-    external: false,
-    secondary: { text: "Official county volunteer program", href: "https://www.lakecountyca.gov/1913/Community-Science" },
+    description: "Watch a creek during the spring spawning season (February to May) and share what you see. Anyone can submit an observation through CLERC, or you can volunteer for the County's 12-week survey.",
+    linkText: "Submit a Hitch Observation",
+    href: HITCH_OBSERVATION_URL,
+    external: true,
+    secondary: { text: "County volunteer survey", href: COUNTY_HITCH_PROGRAM_URL },
   },
   {
     icon: Tag,
@@ -43,6 +43,39 @@ const involvementOptions = [
       { text: "Lake County Land Trust", href: "https://www.lakecountylandtrust.org/" },
       { text: "Tribal EcoRestoration Alliance", href: "https://www.tribalecorestoration.org/" },
     ],
+  },
+]
+
+const monitoringPrograms: {
+  runBy: string
+  name: string
+  summary: string
+  facts: { label: string; value: string }[]
+  action: { text: string; href: string }
+  more?: { text: string; href: string }
+}[] = [
+  {
+    runBy: "Clear Lake Environmental Research Center (CLERC)",
+    name: "Hitch Monitoring Project",
+    summary: "Report hitch whenever and wherever you can safely look, through the public survey CLERC built with the Chi Council for the Clear Lake hitch.",
+    facts: [
+      { label: "Who", value: "Anyone" },
+      { label: "Commitment", value: "None. Report whenever you're near a creek" },
+      { label: "Training", value: "Not required" },
+    ],
+    action: { text: "Submit a Hitch Observation", href: HITCH_OBSERVATION_URL },
+    more: { text: "About CLERC's program", href: CLERC_HITCH_PROGRAM_URL },
+  },
+  {
+    runBy: "Lake County Water Resources",
+    name: "Clear Lake Hitch Public Observation Survey",
+    summary: "Trained volunteers check the same assigned sites every week, giving the County consistent data on spawning trends.",
+    facts: [
+      { label: "Who", value: "Volunteers who apply to the County each year" },
+      { label: "Commitment", value: "Weekly visits for 12 weeks, February to May" },
+      { label: "Training", value: "Required, free from the County" },
+    ],
+    action: { text: "Visit the County program", href: COUNTY_HITCH_PROGRAM_URL },
   },
 ]
 
@@ -117,29 +150,53 @@ export function GetInvolvedSection() {
         </div>
 
         <div id="report" className="scroll-mt-24 mt-12 pt-10 border-t border-[var(--border-color)]">
-          <h3 className="text-xl font-bold text-[var(--text)] mb-2">Report a hitch sighting</h3>
-          <p className="text-[var(--muted-color)] text-sm max-w-[560px] mb-6 leading-relaxed">
-            Saw hitch in a creek this spring? Share what you saw to support the community-science record. For a fish
-            stranded in a drying creek, call the Hitch Rescue Team at (707) 263-2344 right away.
+          <h3 className="text-xl font-bold text-[var(--text)] mb-2">Two ways to monitor the hitch</h3>
+          <p className="text-[var(--muted-color)] text-sm max-w-[650px] mb-6 leading-relaxed">
+            There are two separate public monitoring programs, and you can join either one or both. For a fish stranded
+            in a drying creek, call the Hitch Rescue Team at (707) 263-2344 right away.
           </p>
-          <ol className="flex flex-col sm:flex-row gap-4 mb-8 max-w-[760px]">
-            {[
-              { n: "1", t: "Watch a tributary", d: "March to May, when adult hitch run up the creeks to spawn." },
-              { n: "2", t: "Note the details", d: "Creek, date, a rough count, and a photo if you can." },
-              { n: "3", t: "Submit below", d: "Your report adds to the community-science record." },
-            ].map((s) => (
-              <li key={s.n} className="flex-1 flex gap-3 items-start">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-[var(--lake)] text-white text-sm font-bold flex items-center justify-center">
-                  {s.n}
-                </span>
-                <span>
-                  <strong className="block text-sm text-[var(--text)]">{s.t}</strong>
-                  <span className="text-xs text-[var(--muted-color)] leading-relaxed">{s.d}</span>
-                </span>
-              </li>
+          <div className="grid md:grid-cols-2 gap-6">
+            {monitoringPrograms.map((program) => (
+              <div
+                key={program.name}
+                className="rounded-2xl p-6 border border-[var(--border-color)] bg-white flex flex-col items-start"
+              >
+                <span className="text-xs font-bold tracking-wide uppercase text-[var(--lake)] mb-1">{program.runBy}</span>
+                <h4 className="font-bold text-base text-[var(--text)] mb-2">{program.name}</h4>
+                <p className="text-sm text-[var(--muted-color)] leading-relaxed mb-4">{program.summary}</p>
+                <dl className="text-sm space-y-2 mb-6">
+                  {program.facts.map((fact) => (
+                    <div key={fact.label}>
+                      <dt className="inline font-semibold text-[var(--text)]">{fact.label}: </dt>
+                      <dd className="inline text-[var(--muted-color)]">{fact.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a
+                    href={program.action.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg px-5 py-2.5 text-sm font-semibold text-white bg-[var(--lake)] hover:bg-[var(--lake-dark)] transition-colors"
+                  >
+                    {program.action.text}
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                  {program.more && (
+                    <a
+                      href={program.more.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm text-[var(--lake)] font-semibold hover:underline"
+                    >
+                      {program.more.text}
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
             ))}
-          </ol>
-          <SiteForm kind="sighting" />
+          </div>
         </div>
       </div>
     </section>

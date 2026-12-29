@@ -10,8 +10,8 @@ export function Lifecycle() {
   return (
     <div>
       <p className="text-muted-foreground leading-relaxed mb-6">
-        The Clear Lake hitch is an obligate stream spawner: it has to complete this loop every year, and it depends on
-        flowing tributaries to do it.
+        The Clear Lake hitch spawns mainly in streams, though there is some evidence of spawning in the lake itself.
+        The yearly loop below depends on flowing tributaries.
       </p>
 
       <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">

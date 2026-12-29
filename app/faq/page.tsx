@@ -3,6 +3,7 @@ import { Navigation } from '@/components/navigation'
 import { faqItems, idGuide, glossary } from './faq-data'
 import { Lifecycle } from '@/components/lifecycle'
 import { Footer } from '@/components/footer'
+import { HITCH_OBSERVATION_URL } from '@/lib/links'
 
 export const metadata: Metadata = {
   title: 'FAQ & Field Guide',
@@ -45,6 +46,17 @@ export default function FaqPage() {
                     <span className="text-[var(--lake)] shrink-0 text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                   </summary>
                   <p className="mt-2 text-muted-foreground leading-relaxed">{item.a}</p>
+                  {item.links && (
+                    <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5 text-sm font-semibold">
+                      {item.links.map((l) => (
+                        <li key={l.href}>
+                          <a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--lake)' }}>
+                            {l.text} <span aria-hidden="true">&#8599;</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </details>
               ))}
             </div>
@@ -70,6 +82,37 @@ export default function FaqPage() {
               ))}
             </ul>
 
+            <div className="grid sm:grid-cols-2 gap-4 mb-8">
+              <figure>
+                <img
+                  src="/creek-photos/adobe/01-lg.webp"
+                  alt="A school of dark-looking adult hitch seen from above in the clear, shallow water of Adobe Creek"
+                  width={1280}
+                  height={960}
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover rounded-xl border border-border"
+                />
+                <figcaption className="text-sm text-muted-foreground leading-snug mt-2">
+                  <strong className="text-foreground">In the creek:</strong> from above, hitch look very dark. Adobe Creek,
+                  March 2026.
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  src="/images/clear-lake-hitch.webp"
+                  alt="Side view of an adult Clear Lake hitch out of the water, showing its deep body, small head and deeply forked tail"
+                  width={1000}
+                  height={376}
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-contain rounded-xl border border-border bg-white p-3"
+                />
+                <figcaption className="text-sm text-muted-foreground leading-snug mt-2">
+                  <strong className="text-foreground">Out of the water:</strong> look for the deep body, small head, large
+                  anal fin and deeply forked tail.
+                </figcaption>
+              </figure>
+            </div>
+
             <h3 className="font-semibold text-foreground mb-2">Commonly confused with</h3>
             <div className="space-y-3 mb-6">
               {idGuide.lookalikes.map((l) => (
@@ -84,7 +127,10 @@ export default function FaqPage() {
               className="border-l-4 rounded-r-lg p-4 text-sm leading-relaxed"
               style={{ background: 'var(--lake-light)', borderColor: 'var(--lake)', color: 'var(--lake-dark)' }}
             >
-              <strong>Before you report:</strong> {idGuide.safetyNote}
+              <strong>Before you report:</strong> {idGuide.safetyNote}{' '}
+              <a href={HITCH_OBSERVATION_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                Submit a Hitch Observation
+              </a>
             </div>
           </section>
 

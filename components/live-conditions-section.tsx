@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Phone, ExternalLink, Waves, Droplets, FlaskConical } from "lucide-react"
+import { Phone, ExternalLink, Waves, Droplets, FlaskConical, ClipboardList, ShieldAlert } from "lucide-react"
+import { HITCH_OBSERVATION_URL } from "@/lib/links"
 
 interface SpawnPhase {
   phase: string
@@ -90,6 +91,8 @@ function getSpawnPhase(now: Date): SpawnPhase {
     info: `Next spawning season in ~${dl} day${dl !== 1 ? "s" : ""}`,
   }
 }
+
+const SPAWNING_PHASES = ["EARLY", "PEAK", "LATE"]
 
 function fmtAge(dt: Date): string {
   const mins = Math.round((Date.now() - dt.getTime()) / 60000)
@@ -355,6 +358,27 @@ export function LiveConditionsSection() {
               <Phone className="w-3.5 h-3.5" />
               Report stranded hitch: (707) 263-2344
             </a>
+            {spawnPhase && SPAWNING_PHASES.includes(spawnPhase.phase) && (
+              <div className="flex flex-col items-start gap-2 mt-2">
+                <a
+                  href={HITCH_OBSERVATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 bg-[rgba(127,216,255,.07)] border border-[rgba(127,216,255,.2)] rounded-full px-3.5 py-1.5 text-xs text-[#7fd8ff] font-semibold hover:bg-[rgba(127,216,255,.14)] transition-colors"
+                >
+                  <ClipboardList className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                  Record observations: Submit a Hitch Observation
+                  <ExternalLink className="w-3 h-3 flex-shrink-0" aria-hidden="true" />
+                </a>
+                <a
+                  href="tel:8883342258"
+                  className="inline-flex items-center gap-1.5 bg-[rgba(252,211,77,.07)] border border-[rgba(252,211,77,.2)] rounded-full px-3.5 py-1.5 text-xs text-[#fcd34d] font-semibold hover:bg-[rgba(252,211,77,.14)] transition-colors"
+                >
+                  <ShieldAlert className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                  Turn in Poachers and Polluters: 888-334-2258
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Gauges Stack */}

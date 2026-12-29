@@ -1,8 +1,10 @@
+import { CLERC_HITCH_PROGRAM_URL, COUNTY_HITCH_PROGRAM_URL, HITCH_OBSERVATION_URL } from "@/lib/links"
+
 // Content for the FAQ / field guide page (/faq): FAQ + hitch identification guide
 // + glossary. Reference content; numeric figures reuse the site's verified data
 // (spawner counts, the 96% decline, 90 FR 4916). Keep claims conservative.
 
-export const faqItems: { q: string; a: string }[] = [
+export const faqItems: { q: string; a: string; links?: { text: string; href: string }[] }[] = [
   {
     q: "What is the Clear Lake hitch, and why does it matter?",
     a: "The Clear Lake hitch (Lavinia exilicauda chi) is a minnow found only in Clear Lake and its watershed in Lake County, California. It is the flagship endemic species of the lake and a cultural keystone for the Pomo Tribes, who know it as chi and have relied on its spring spawning runs for thousands of years. It is the only fish endemic to Clear Lake that has not yet gone extinct, and its population has declined roughly 100-fold from historical numbers.",
@@ -25,7 +27,12 @@ export const faqItems: { q: string; a: string }[] = [
   },
   {
     q: "How do I report a hitch sighting?",
-    a: "You can become a community scientist through the Lake County Watershed Protection District's Community Science program and report sightings during the spring spawning season (March to May). Trained volunteers survey tributary sites across the lake each spring, and your observations strengthen the long-term population record. To report fish that are stranded (not just sighted), call the Hitch Rescue Team at (707) 263-2344.",
+    a: "Submit it through the Clear Lake Environmental Research Center (CLERC). Its public survey is open to anyone, with no training or commitment. Lake County runs a separate program in which trained volunteers survey assigned creek sites every week for 12 weeks during the spring spawning season (February to May). You can join either one or both. To report fish that are stranded (not just sighted), call the Hitch Rescue Team at (707) 263-2344.",
+    links: [
+      { text: "Submit a Hitch Observation", href: HITCH_OBSERVATION_URL },
+      { text: "CLERC's Hitch Monitoring Project", href: CLERC_HITCH_PROGRAM_URL },
+      { text: "County volunteer survey", href: COUNTY_HITCH_PROGRAM_URL },
+    ],
   },
   {
     q: "Is fish from Clear Lake safe to eat, given mercury concerns?",
@@ -75,18 +82,18 @@ export const idGuide: {
     "Head and mouth: a small head with a small, slightly upturned mouth, and no barbels (no whisker-like feelers at the mouth).",
     "Tail and fins: a large, deeply forked tail and a large anal fin, with a single short-based dorsal fin (unlike the long dorsal fin of carp and goldfish).",
     "Scales: fairly large, clearly visible scales along a complete, downward-curved lateral line (not the tiny scales of blackfish).",
-    "Coloration: juveniles are silvery, often with a dark spot near the tail; adults are brownish-yellow on the back and get duller and darker with age.",
+    "Coloration: juveniles are silvery, often with a dark spot near the tail; as hitch age, their silvery coloring fades and the back becomes more brownish-yellow. They look very dark in the water, but out of the water they are a lot more silvery to brownish-yellow.",
   ],
   lookalikes: [
     {
       species: "Clear Lake roach (a close native relative, often seen alongside spawning hitch)",
       howToDistinguish:
-        "Size is the quickest cue: roach are small and chunky, usually under about 100 mm, while an adult hitch is far larger. Roach have a relatively large head with a small, downturned mouth, versus the hitch's small head and slightly upturned mouth, and a smaller anal fin. Small juveniles of the two are genuinely hard to tell apart, so photograph and report rather than calling it.",
+        "Size is the quickest cue: roach are small and chunky, usually under about 100 mm, while an adult hitch is far larger. Roach have a relatively large head, a short snout, and a slightly subterminal mouth that slants at a downward angle, versus the hitch's small head and slightly upturned mouth, and a smaller anal fin. Small juveniles of the two are genuinely hard to tell apart, so photograph and report rather than calling it.",
     },
     {
-      species: "Mississippi silverside (an abundant introduced fish)",
+      species: "Sacramento sucker (a native fish that also spawns in the creeks)",
       howToDistinguish:
-        "Not a minnow. It is slender and small (around 100 mm) with a bright silvery stripe down each side and large eyes. The clincher: the silverside has two separate dorsal fins, while the hitch has only one. It also lacks the hitch's deep, compressed body.",
+        "Suckers are also large and run up the same creeks to spawn, so the two are easily mixed up. Suckers are larger than hitch, stay near the bottom of the stream, and have a subterminal, downward-turned mouth, versus the hitch's slightly upturned one. During breeding season they also have a dark stripe along each side.",
     },
     {
       species: "Common carp / goldfish juveniles (introduced; young fish can be minnow-sized)",
@@ -100,7 +107,7 @@ export const idGuide: {
     },
   ],
   safetyNote:
-    "Do not catch, handle, net, or remove any fish you believe may be a Clear Lake hitch. It has been listed as threatened under the California Endangered Species Act since 2014, and on January 16, 2025 the U.S. Fish & Wildlife Service proposed listing it as threatened under the federal Endangered Species Act (a final decision is still pending). Under state law, \"take\" (including catching, harming, harassing, or killing) is prohibited without authorization. The right action is to observe, photograph from a distance if you safely can, and report it with the date, location, approximate size, number of fish, and a photo. Small juvenile hitch and roach are hard to tell apart in the field, so when unsure, report it as a \"possible hitch\" with a photo rather than a firm ID, and confirm current reporting channels with CDFW.",
+    "Do not catch, handle, net, or remove any fish you believe may be a Clear Lake hitch. It has been listed as threatened under the California Endangered Species Act since 2014, and on January 16, 2025 the U.S. Fish & Wildlife Service proposed listing it as threatened under the federal Endangered Species Act (a final decision is still pending). Under state law, \"take\" (including catching, harming, harassing, or killing) is prohibited without authorization. The right action is to observe, photograph from a distance if you safely can, and submit an observation with the date, location, approximate size, number of fish, and a photo. Small juvenile hitch and roach are hard to tell apart in the field, so when unsure, report it as a \"possible hitch\" with a photo rather than a firm ID.",
 }
 
 export const glossary: { term: string; definition: string }[] = [
@@ -109,7 +116,7 @@ export const glossary: { term: string; definition: string }[] = [
   { term: "Extirpated", definition: "Wiped out from one particular place but still surviving elsewhere (distinct from extinct)." },
   { term: "Extinct", definition: "Gone forever, with no members of the species surviving anywhere (for example, the Clear Lake splittail)." },
   { term: "Recruitment", definition: "The number of young fish that survive early life and grow large enough to join the adult population." },
-  { term: "Obligate stream spawner", definition: "A fish that must enter flowing streams to reproduce and cannot breed in the open lake, which makes the hitch especially vulnerable when tributaries dry up." },
+  { term: "Stream spawner", definition: "A fish that enters flowing streams to reproduce. The hitch spawns mainly in tributaries, which makes it especially vulnerable when they dry up, though there is some evidence of spawning in the lake itself." },
   { term: "Spawner survey (visual survey)", definition: "A count of adult fish made by observers watching them migrate up tributaries to breed." },
   { term: "Gillnet relative-abundance survey", definition: "A method that sets standardized nets in the lake and compares the catch year to year against a baseline, rather than counting every fish." },
   { term: "Baseline", definition: "A reference measurement taken at a starting point against which later years are compared, such as the 2017 gillnet catch used to track the hitch's decline." },

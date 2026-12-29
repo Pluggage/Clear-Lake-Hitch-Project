@@ -10,7 +10,7 @@ function accent(fish: FishType): { fg: string; bg: string } {
   if (fish.status === "threatened") return { fg: "var(--amber)", bg: "var(--amber-light)" }
   if (fish.status === "invasive") return { fg: "var(--red)", bg: "#fdecea" }
   if (fish.status === "extinct") return { fg: "#555", bg: "#f0f0f0" }
-  if (fish.status === "extirpated") return { fg: "#7a5c00", bg: "#fff0cc" }
+  if (fish.status === "extirpated" || fish.status === "likely-extirpated") return { fg: "#7a5c00", bg: "#fff0cc" }
   if (fish.type === "failed") return { fg: "#6040a0", bg: "#f5f0ff" }
   if (fish.type === "native") return { fg: "var(--green)", bg: "var(--green-light)" }
   return { fg: "var(--lake)", bg: "var(--lake-light)" }
@@ -66,10 +66,10 @@ function FishTag({ type, status }: { type: string; status: string }) {
       </span>
     )
   }
-  if (status === "extirpated") {
+  if (status === "extirpated" || status === "likely-extirpated") {
     tags.push(
       <span key="extirpated" className="inline-block text-[0.68rem] font-bold tracking-wide px-2 py-0.5 rounded-lg uppercase bg-[#fff0cc] text-[#7a5c00]">
-        Extirpated
+        {status === "extirpated" ? "Extirpated" : "Likely extirpated"}
       </span>
     )
   }
@@ -165,6 +165,12 @@ function FishModal({ fish, onClose }: { fish: FishType; onClose: () => void }) {
               <dd className="text-sm">c. {fish.lastSeen}</dd>
             </div>
           )}
+          {fish.note && (
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-[var(--muted-color)]">Status at Clear Lake</dt>
+              <dd className="text-sm">{fish.note}</dd>
+            </div>
+          )}
           {fish.status === "threatened" && (
             <div>
               <dt className="text-xs font-bold uppercase tracking-wide text-[var(--muted-color)]">Conservation Status</dt>
@@ -220,7 +226,7 @@ export function FishGuideSection() {
     } else if (currentFilter === "invasive") {
       list = list.filter((f) => f.status === "invasive")
     } else if (currentFilter === "extinct") {
-      list = list.filter((f) => f.status === "extinct" || f.status === "extirpated")
+      list = list.filter((f) => f.status === "extinct" || f.status === "extirpated" || f.status === "likely-extirpated")
     }
     
     if (searchQuery) {
@@ -301,6 +307,9 @@ export function FishGuideSection() {
                 )}
                 {fish.lastSeen && (
                   <div className="text-xs text-[var(--amber-text)] mb-1">Last seen c. {fish.lastSeen}</div>
+                )}
+                {fish.note && (
+                  <div className="text-xs text-[var(--amber-text)] mb-1">{fish.note}</div>
                 )}
                 <FishTag type={fish.type} status={fish.status} />
               </div>

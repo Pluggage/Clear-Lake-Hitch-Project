@@ -89,7 +89,7 @@ export default function KelseyPage() {
               <h2 className="section-h2l" style={{ marginTop: '.6rem' }}>Essential to Hitch Reproduction</h2>
               <div className="about-grid">
                 <div className="prose">
-                  <p>Clear Lake hitch are obligate stream spawners. They cannot reproduce in the lake itself. Adults must swim up tributaries each spring, lay their eggs over gravel and cobble in flowing water, and fry must rear briefly in the stream before returning to the lake. Kelsey Creek is the tributary that reliably makes this possible.</p>
+                  <p>Clear Lake hitch spawn mainly in streams, though there is some evidence of spawning in the lake itself. Adults swim up tributaries each spring and lay their eggs over gravel and cobble in flowing water, and fry must rear briefly in the stream before returning to the lake. Kelsey Creek is the tributary that reliably makes this possible.</p>
                   <p>Its drainage is large enough to sustain flow well into the spawning window even in moderately dry years. When other tributaries run dry or fail to connect to the lake, <strong>Kelsey keeps producing</strong>. That&apos;s what makes the 2020 concentration so alarming. It revealed the species had been reduced to a single functioning spawning stream.</p>
                   <div className="pull-quote">
                     In 2020, every single one of the 1,672 hitch observed across all CDFW visual surveys was recorded in Kelsey Creek. No other tributary in the Clear Lake watershed produced a countable spawning run that year.
