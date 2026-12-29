@@ -1,0 +1,31 @@
+/* Map markers, labels and controls, shared by the full map page and the homepage
+   map. Everything sits inside a .hm-root container. */
+
+.hm-root .hm-map { position: absolute; inset: 0; background: #d9e4d3; font-family: inherit; }
+.hm-root .hm-failed { position: absolute; inset: 16px 16px auto; z-index: 1000; padding: 12px 14px; border-radius: 8px; background: #fff; color: #1f2937; font-size: 14px; }
+.hm-root .hm-failed a { color: #1d4ed8; text-decoration: underline; }
+
+/* Markers */
+.hm-root .hm-pin { display: flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: 50%; }
+.hm-root .hm-pin:focus-visible { outline: 3px solid #0f172a; outline-offset: 0; }
+.hm-root .hm-dot { display: block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(15,23,42,.55), 0 1px 3px rgba(0,0,0,.4); transition: transform .12s; }
+.hm-root .hm-dot-lg { width: 16px; height: 16px; }
+.hm-root .hm-pin:hover .hm-dot { transform: scale(1.2); }
+.hm-root .hm-pin.is-selected .hm-dot { transform: scale(1.45); box-shadow: 0 0 0 3px #0f172a, 0 1px 4px rgba(0,0,0,.5); }
+.hm-root .hm-town { display: block; width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid #1f2937; }
+.hm-root .hm-gauge { display: block; width: 11px; height: 11px; border-radius: 2px; background: #f59e0b; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(15,23,42,.6); }
+.hm-root .hm-pin.is-selected .hm-town, .hm-root .hm-pin.is-selected .hm-gauge { box-shadow: 0 0 0 3px #0f172a; }
+
+/* Labels keep the same size at every zoom level. */
+.hm-root .hm-label { background: rgba(255,255,255,.9); border: 0; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.25); color: #0f172a; font-size: 12px; font-weight: 600; line-height: 1.2; padding: 2px 5px; }
+.hm-root .hm-label::before { display: none; }
+.hm-root .hm-town-label { background: rgba(255,255,255,.72); color: #374151; font-weight: 500; }
+.hm-root .hm-map:not(.hm-show-minor) .hm-minor,
+.hm-root .hm-map.hm-compact .hm-crowded { display: none; }
+.hm-root .hm-arm { color: #123a63; font-size: 12px; font-style: italic; font-weight: 600; text-align: center; white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px rgba(255,255,255,.9); }
+
+/* Controls */
+.hm-root .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; font-size: 20px; color: #0f172a; }
+.hm-root .hm-reset { padding: 8px 10px; border: 2px solid rgba(0,0,0,.25); border-radius: 6px; background: #fff; color: #0f172a; font-size: 13px; font-weight: 600; cursor: pointer; }
+.hm-root .hm-reset:hover { background: #f1f5f9; }
+.hm-root .leaflet-control-attribution { font-size: 11px; }

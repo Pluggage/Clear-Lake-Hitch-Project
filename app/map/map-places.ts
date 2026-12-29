@@ -69,6 +69,15 @@ export function creekInfo(c: MapCreek): Info {
   return { t: c.name, b: c.creek.description, s: [{ l: 'Location', v: c.creek.location }] }
 }
 
+/** Panel content and links for whatever is selected on the map. */
+export function selectionInfo(s: Selection | null): { info: Info; href?: string; archive?: string } | null {
+  if (!s) return null
+  if (s.kind === 'zone') return ZONES[s.id] ? { info: ZONES[s.id], archive: s.id.replace(/_/g, ' ') } : null
+  if (s.kind === 'city') return CITIES[s.id] ? { info: CITIES[s.id] } : null
+  const c = MAP_CREEKS.find((m) => m.id === s.id)
+  return c ? { info: creekInfo(c), href: c.href, archive: c.name.replace(/ (Creek|Slough)$/, '') } : null
+}
+
 export const CITY_POINTS: Record<string, [number, number]> = {
   lakeport: [39.0432, -122.9141],
   nice: [39.1267, -122.8557],

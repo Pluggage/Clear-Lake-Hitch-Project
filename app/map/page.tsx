@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import 'leaflet/dist/leaflet.css'
 import { Navigation } from '@/components/navigation'
 import { MapExplorer } from './MapExplorer'
+import './lake-map.css'
 import './map.css'
 
 export const metadata: Metadata = {

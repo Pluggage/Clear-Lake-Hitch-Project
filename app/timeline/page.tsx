@@ -99,9 +99,9 @@ const SPECIES: Species[] = [
   },
   {
     id:'perch', name:'Sacramento Perch', latin:'Archoplites interruptus',
-    status:'extirpated', statusLabel:'Extirpated (2008)',
+    status:'extirpated', statusLabel:'Likely Extirpated (2000)',
     scores:[4,4,3,2,2,1],
-    summary:'California\'s only native sunfish. Declined steadily after carp introduction in the 1880s, with brief recoveries in the 1930s. By 2008, believed completely extirpated from Clear Lake.',
+    summary:'California\'s only native sunfish. Declined steadily after carp introduction in the 1880s, with brief recoveries in the 1930s. Likely extirpated from Clear Lake since the year 2000.',
     timeline:[
       {era:'1800s-1930s', items:[
         {y:'1800s',t:'Common throughout Clear Lake',d:'Sacramento perch is historically common and represents an important component of the native fish community.',tag:'neutral'},
@@ -111,9 +111,9 @@ const SPECIES: Species[] = [
       {era:'1940s-1960s', items:[
         {y:'1940s-60s',t:'Declining again; "extremely low" by 1960s',d:'The 1940s crash affects Sacramento perch along with other native species. By the 1960s the species is at extremely low numbers, approaching a threshold beyond which recovery becomes unlikely.',tag:'danger'},
       ]},
-      {era:'1970s-2008', items:[
+      {era:'1970s-2000', items:[
         {y:'1970s-90s',t:'Small, stable but very low populations',d:'Sacramento perch persists at less than 1% of historical abundance. Small populations hang on but no recovery occurs.',tag:'warn'},
-        {y:'2008',t:'Believed extirpated: not detected in any surveys',d:'No Sacramento perch are detected in lake surveys by 2008. California\'s only native sunfish has disappeared from Clear Lake entirely.',tag:'danger'},
+        {y:'2000',t:'Likely extirpated from Clear Lake',d:'California\'s only native sunfish has likely been gone from Clear Lake since the year 2000.',tag:'danger'},
       ]},
     ]
   },
@@ -597,10 +597,17 @@ const timelineData: TimelineEra[] = [
         tags: ["threadfin shad", "illegal introduction", "invasive"]
       },
       {
+        year: "2000",
+        yearClass: "danger",
+        title: "Sacramento perch likely extirpated from Clear Lake",
+        detail: "The Sacramento perch, California's only native sunfish, once common in Clear Lake, has likely been extirpated since the year 2000. Its decline began with carp introduction in the 1880s and was never reversed. After more than a century of decline with brief fluctuations, the species has likely disappeared from the lake entirely. Another native casualty.",
+        tags: ["Sacramento perch", "likely extirpated", "native loss"]
+      },
+      {
         year: "2002",
         yearClass: "warn",
         title: "Hitch still one of few persisting natives, but long-term trend clear",
-        detail: "By 2002, the native fish community has been reduced to a handful of survivors. The hitch remains one of few native species still present in notable numbers alongside Sacramento blackfish, tule perch, and prickly sculpin. Sacramento perch is now believed extirpated (confirmed 2008). The long-term trend for hitch is clearly downward, chronic low population with no sign of recovery.",
+        detail: "By 2002, the native fish community has been reduced to a handful of survivors. The hitch remains one of few native species still present in notable numbers alongside Sacramento blackfish, tule perch, and prickly sculpin. Sacramento perch has likely been extirpated since 2000. The long-term trend for hitch is clearly downward, chronic low population with no sign of recovery.",
         tags: ["hitch", "native survivors", "Sacramento perch", "2002"]
       },
       {
@@ -609,13 +616,6 @@ const timelineData: TimelineEra[] = [
         title: "Seigler Canyon Creek: last confirmed hitch spawning",
         detail: "Seigler Canyon Creek, historically one of the best hitch spawning sites in the watershed, records its last confirmed adult hitch observation around 2004. No adults have been documented there since, a tributary effectively lost to the species.",
         tags: ["spawning", "seigler canyon", "tributary loss"]
-      },
-      {
-        year: "2008",
-        yearClass: "danger",
-        title: "Sacramento perch believed extirpated from Clear Lake",
-        detail: "The Sacramento perch, California's only native sunfish, once common in Clear Lake, is believed extirpated by 2008. Its decline began with carp introduction in the 1880s and was never reversed. After more than a century of decline with brief fluctuations, the species has disappeared from the lake entirely. Another native casualty.",
-        tags: ["Sacramento perch", "extirpated", "native loss"]
       },
       {
         year: "2013",
@@ -1037,7 +1037,7 @@ export default function TimelinePage() {
                   sp.status === 'extinct' ? 'bg-[#1a1a1a] text-white' :
                   'bg-[#fff3d6] text-[#c87800]'
                 }`}>
-                  {sp.status === 'native' ? 'Native' : sp.status === 'extinct' ? 'Extinct' : 'Extirpated'}
+                  {sp.status === 'native' ? 'Native' : sp.status === 'extinct' ? 'Extinct' : sp.statusLabel.startsWith('Likely') ? 'Likely extirpated' : 'Extirpated'}
                 </span>
                 <div className="flex gap-0.5 mt-2 items-center">
                   {sp.scores.map((s, i) => (
