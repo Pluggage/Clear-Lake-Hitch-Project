@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { Leaf, Fish, Droplets, Thermometer, Building2, Microscope } from "lucide-react"
 
 const threats = [
@@ -82,6 +83,11 @@ export function LakeHealthSection() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 text-sm">
+            <Link href="/projects" className="font-semibold text-[#7fd8ff] hover:underline">
+              See funded projects: who leads them, who pays, and where they stand <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </p>
         </div>
       </div>
     </section>

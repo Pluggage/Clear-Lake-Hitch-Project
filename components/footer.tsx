@@ -21,6 +21,7 @@ export function Footer() {
           <Link href="/" className="text-white/70 hover:text-white">Home</Link>
           <Link href="/about" className="text-white/70 hover:text-white">About</Link>
           <Link href="/creeks" className="text-white/70 hover:text-white">Creeks</Link>
+          <Link href="/projects" className="text-white/70 hover:text-white">Projects</Link>
           <Link href="/timeline" className="text-white/70 hover:text-white">Timeline</Link>
           <Link href="/archive" className="text-white/70 hover:text-white">Archive</Link>
           <Link href="/map" className="text-white/70 hover:text-white">Map</Link>

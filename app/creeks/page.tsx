@@ -82,7 +82,9 @@ export default function CreeksPage() {
             </div>
             <div className="stat">
               <div className="stat-num a">4+</div>
-              <div className="stat-label">Active restoration projects</div>
+              <div className="stat-label">
+                <a href="/projects" style={{ color: 'inherit', textDecoration: 'underline' }}>Active restoration projects</a>
+              </div>
             </div>
             <div className="stat">
               <div className="stat-num r">2</div>
