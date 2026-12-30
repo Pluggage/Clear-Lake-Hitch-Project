@@ -18,7 +18,7 @@ export interface Creek {
 export const priorityTributaries: { name: string; pct: number; bar: string; label: string; labelColor: string }[] = [
   { name: 'Kelsey Creek', pct: 95, bar: '#2d7a3a', label: 'Active', labelColor: '#6ee7b7' },
   { name: 'Adobe Creek', pct: 90, bar: '#2d7a3a', label: 'Active', labelColor: '#6ee7b7' },
-  { name: 'Burns Valley', pct: 85, bar: '#2d7a3a', label: 'Active', labelColor: '#6ee7b7' },
+  { name: 'Burns Valley', pct: 85, bar: '#1a6fa8', label: 'Nursery', labelColor: '#7fd8ff' },
   { name: 'Manning Creek', pct: 80, bar: '#2d7a3a', label: 'Active', labelColor: '#6ee7b7' },
   { name: 'Forbes Creek', pct: 75, bar: '#2d7a3a', label: 'Active', labelColor: '#6ee7b7' },
   { name: 'Scotts Creek', pct: 72, bar: '#2d7a3a', label: 'Active', labelColor: '#6ee7b7' },
@@ -43,11 +43,11 @@ export const creeks: Creek[] = [
     tags: [{ label: 'Scotts feeder', variant: 'none' }],
   },
   {
-    href: '/burns', name: 'Burns Valley Creek', searchName: 'burns valley creek', status: 'active',
+    href: '/burns', name: 'Burns Valley Creek', searchName: 'burns valley creek', status: 'none',
     image: '/creek-photos/burns/01.webp',
     location: 'SE shore, rearing habitat',
-    description: 'Rearing habitat: ~4,000 juvenile hitch and thousands of larvae documented in 2024. Major juvenile nursery on the SE shore. No adults seen in 2025 or 2026 surveys.',
-    tags: [{ label: 'Rearing habitat', variant: 'none' }, { label: 'Active 2024', variant: 'active' }],
+    description: 'Rearing habitat: ~2,000 juvenile hitch and thousands of larvae documented in 2024. Major juvenile nursery on the SE shore. No adults seen in 2024, 2025 or 2026 surveys.',
+    tags: [{ label: 'Juvenile nursery', variant: 'none' }],
   },
   {
     href: '/creek/clover-creek', name: 'Clover Creek', searchName: 'clover creek', status: 'active',

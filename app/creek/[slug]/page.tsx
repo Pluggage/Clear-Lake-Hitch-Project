@@ -165,7 +165,7 @@ export default async function CreekPage({ params }: { params: Promise<{ slug: st
 
             <p style={{ color: 'var(--muted)', fontSize: '.85rem', fontStyle: 'italic' }}>
               One of Clear Lake&apos;s {creeks.length} documented tributaries. Detailed survey history
-              and field photos are available for the priority spawning streams: {' '}
+              and field photos are available for these priority streams: {' '}
               <a href="/kelsey" style={{ color: 'var(--lake)' }}>Kelsey</a>,{' '}
               <a href="/adobe" style={{ color: 'var(--lake)' }}>Adobe</a>,{' '}
               <a href="/burns" style={{ color: 'var(--lake)' }}>Burns Valley</a>, and{' '}

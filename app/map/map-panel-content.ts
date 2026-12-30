@@ -46,7 +46,7 @@ export const SURVEY_HTML = `
             <div class="mdr"><span class="mdl">Copsey Cr.</span><span class="mdv mdg">Adults Mar to May</span></div>
             <div class="mdr"><span class="mdl">Forbes Cr.</span><span class="mdv mdg">Adults Apr 18</span></div>
             <div class="mdr"><span class="mdl">Hendricks Cr.</span><span class="mdv mdg">Adults Apr 2</span></div>
-            <div class="mdr"><span class="mdl">Burns Valley</span><span class="mdv mdg">~4,000 juveniles</span></div>
+            <div class="mdr"><span class="mdl">Burns Valley</span><span class="mdv mdg">~2,000 juvenile hitch</span></div>
             <div class="mdr"><span class="mdl">Total larvae YOY</span><span class="mdv">4,554</span></div>
             <div class="mdr"><span class="mdl">Seigler Canyon</span><span class="mdv mdw">None</span></div>
           </div>

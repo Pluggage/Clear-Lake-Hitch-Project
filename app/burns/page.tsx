@@ -10,7 +10,7 @@ import '@/components/creek/creek-detail.css'
 export const metadata: Metadata = {
   title: 'Burns Valley Creek',
   description:
-    'Burns Valley Creek is Clear Lake\'s standout juvenile hitch nursery — ~4,000 juveniles and thousands of larvae documented in 2024. Survey history, barriers, and field photos.',
+    'Burns Valley Creek is Clear Lake\'s standout juvenile hitch nursery, with ~2,000 juvenile hitch and thousands of larvae documented in 2024. Survey history, barriers, and field photos.',
   alternates: { canonical: '/burns' },
 }
 
@@ -32,12 +32,11 @@ export default function BurnsPage() {
           <div className="hero-inner">
             <div>
               <div className="hero-badges">
-                <span className="hero-badge b-green">Active Spawning</span>
-                <span className="hero-badge b-blue">Priority Tributary</span>
                 <span className="hero-badge b-green">Juvenile Nursery</span>
+                <span className="hero-badge b-blue">Priority Tributary</span>
               </div>
               <h1>Burns Valley Creek<br /><em>Major Juvenile Nursery</em></h1>
-              <p className="hero-sub">Enters Clear Lake in the Lower Arm near the city of Clearlake. In 2024 this creek produced the most documented juvenile hitch of any surveyed tributary: ~4,000 juveniles and thousands of larvae recorded by Lake County WPD.</p>
+              <p className="hero-sub">Enters Clear Lake in the Lower Arm near the city of Clearlake. In 2024 this creek produced the most documented juvenile hitch of any surveyed tributary: ~2,000 juvenile hitch, plus thousands of larvae, recorded by Lake County WPD.</p>
               <div className="hero-btns">
                 <a href="#conditions" className="btn btn-white">Creek Conditions</a>
                 <a href="#timeline" className="btn btn-outline">Survey History</a>
@@ -64,8 +63,8 @@ export default function BurnsPage() {
         {/* STATS BAR */}
         <div className="stats-bar">
           <div className="stats-inner">
-            <div className="stat"><div className="stat-num g">~4,000</div><div className="stat-label">Juvenile hitch observed 2024</div></div>
-            <div className="stat"><div className="stat-num g qual">1,000s</div><div className="stat-label">Larvae observed 2024</div></div>
+            <div className="stat"><div className="stat-num g">~2,000</div><div className="stat-label">Juvenile hitch observed 2024</div></div>
+            <div className="stat"><div className="stat-num g qual">1,000s</div><div className="stat-label">Larvae observed 2024, species not identified</div></div>
             <div className="stat"><div className="stat-num a qual">Jun 14</div><div className="stat-label">2024 flow cutoff date</div></div>
             <div className="stat"><div className="stat-num qual">SE Shore</div><div className="stat-label">Lower Arm, city of Clearlake</div></div>
           </div>
@@ -81,17 +80,17 @@ export default function BurnsPage() {
             <div className="pop-header" style={{ marginTop: '.6rem' }}>
               <div className="pop-title">Burns Valley Creek: 2024 Juvenile Output</div>
             </div>
-            <p style={{ color: 'var(--muted)', fontSize: '.9rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>In 2024, Burns Valley Creek produced the strongest documented juvenile output of any surveyed tributary. Lake County WPD recorded both larvae and juveniles in the same survey window. No adult hitch were seen here in District surveys from 2024 to 2026.</p>
+            <p style={{ color: 'var(--muted)', fontSize: '.9rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>In 2024, Burns Valley Creek produced the strongest documented juvenile output of any surveyed tributary. Lake County WPD recorded a mixed school of ~4,000 juvenile hitch and Sacramento blackfish, about half of them hitch, along with thousands of larvae too small to identify by species. No adult hitch were seen here in District surveys from 2024 to 2026.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
               <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: 12, padding: '1.1rem', textAlign: 'center', borderTop: '4px solid var(--green)' }}>
-                <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--green)', lineHeight: 1 }}>~4,000</div>
-                <div style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: 4, textTransform: 'uppercase', letterSpacing: '.06em', fontWeight: 600 }}>Juveniles observed</div>
-                <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: 4 }}>Hitch + Sacramento blackfish</div>
+                <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--green)', lineHeight: 1 }}>~2,000</div>
+                <div style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: 4, textTransform: 'uppercase', letterSpacing: '.06em', fontWeight: 600 }}>Juvenile hitch observed</div>
+                <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: 4 }}>About half of a ~4,000 mixed school with Sacramento blackfish</div>
               </div>
               <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: 12, padding: '1.1rem', textAlign: 'center', borderTop: '4px solid var(--lake)' }}>
                 <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--lake)', lineHeight: 1 }}>1,000s</div>
                 <div style={{ fontSize: '.75rem', color: 'var(--muted)', marginTop: 4, textTransform: 'uppercase', letterSpacing: '.06em', fontWeight: 600 }}>Larvae observed</div>
-                <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: 4 }}>Active rearing confirmed</div>
+                <div style={{ fontSize: '.72rem', color: 'var(--muted)', marginTop: 4 }}>Too small to identify by species</div>
               </div>
               <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: 12, padding: '1.1rem', textAlign: 'center', borderTop: '4px solid var(--amber)' }}>
                 <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--amber)', lineHeight: 1 }}>Jun 14</div>
@@ -101,7 +100,7 @@ export default function BurnsPage() {
             </div>
             <div style={{ background: 'var(--green-light)', borderLeft: '4px solid var(--green)', borderRadius: '0 10px 10px 0', padding: '1rem 1.2rem' }}>
               <strong style={{ fontSize: '.88rem', color: 'var(--text)' }}>Why this matters:</strong>
-              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginTop: '.3rem', lineHeight: 1.6 }}>Adult spawner counts tell you fish are there. Juvenile and larvae counts tell you reproduction actually succeeded. Burns Valley Creek in 2024 showed that second stage in large numbers, making it one of the strongest signs of real population productivity in recent monitoring data.</p>
+              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginTop: '.3rem', lineHeight: 1.6 }}>Adult counts show how many hitch came to spawn. Juvenile counts show that young hitch survived past the earliest stages. In 2024, Burns Valley Creek held more juvenile hitch than any other creek the District surveyed, which makes it an important place for young hitch to grow.</p>
             </div>
           </div>
         </div>
@@ -112,12 +111,12 @@ export default function BurnsPage() {
             {/* ABOUT */}
             <div style={{ marginBottom: '3rem' }}>
               <span className="section-label">About This Creek</span>
-              <h2 className="section-h2l" style={{ marginTop: '.6rem' }}>Where the Next Generation Is Born</h2>
+              <h2 className="section-h2l" style={{ marginTop: '.6rem' }}>Where Young Hitch Grow</h2>
               <div className="about-grid">
                 <div className="prose">
-                  <p>Burns Valley Creek plays a distinct role in the hitch lifecycle compared to streams like Kelsey or Adobe. While those creeks are primarily documented through adult spawner counts, Burns Valley in 2024 became the standout nursery stream, with ~4,000 juvenile hitch and thousands of larvae recorded by Lake County WPD. That is reproduction confirmed all the way to the next generation, the stage of the cycle that usually fails.</p>
-                  <p>The creek enters Clear Lake&apos;s Lower Arm near the city of Clearlake, draining the Burns Valley corridor southeast of the lake. Sacramento blackfish juveniles were also documented alongside the hitch in 2024, indicating a healthy multi-species nursery environment when flows are adequate.</p>
-                  <div className="pull-quote">Counting adult hitch only proves they entered the creek. Finding thousands of juveniles and larvae proves they bred and the young survived to rear. That is what a working spawning tributary looks like.</div>
+                  <p>Burns Valley Creek plays a distinct role in the hitch lifecycle compared to streams like Kelsey or Adobe. While those creeks are primarily documented through adult spawner counts, Burns Valley in 2024 became the standout nursery stream, with ~2,000 juvenile hitch and thousands of larvae recorded by Lake County WPD. The larvae were too small to identify by species, and no adult hitch were seen in the creek that year.</p>
+                  <p>The creek enters Clear Lake&apos;s Lower Arm near the city of Clearlake, draining the Burns Valley corridor southeast of the lake. The juvenile hitch were schooling with a similar number of young Sacramento blackfish in 2024, indicating a healthy multi-species nursery environment when flows are adequate.</p>
+                  <div className="pull-quote">Adult counts are only part of the picture. A creek where young hitch can feed and grow matters too, even in years when no adults are seen there.</div>
                 </div>
                 <div className="info-cards">
                   {infoCards.map((c) => (
@@ -143,8 +142,9 @@ export default function BurnsPage() {
           <aside className="sidebar">
             <div className="side-card dark">
               <h3>Current Status</h3>
-              <div className="side-row"><span className="side-lbl">Spawning</span><span className="side-val g">Active, confirmed</span></div>
-              <div className="side-row"><span className="side-lbl">2024 juveniles</span><span className="side-val g">~4,000</span></div>
+              <div className="side-row"><span className="side-lbl">Role</span><span className="side-val g">Juvenile nursery</span></div>
+              <div className="side-row"><span className="side-lbl">Adult hitch</span><span className="side-val a">None seen 2024 to 2026</span></div>
+              <div className="side-row"><span className="side-lbl">2024 juvenile hitch</span><span className="side-val g">~2,000</span></div>
               <div className="side-row"><span className="side-lbl">Flow cutoff</span><span className="side-val a">June 14 (2024)</span></div>
               <div className="side-row"><span className="side-lbl">Near</span><span className="side-val">City of Clearlake</span></div>
             </div>
@@ -161,7 +161,7 @@ export default function BurnsPage() {
               <h3>Creek Profile</h3>
               <div className="side-row"><span className="side-lbl">Shore</span><span className="side-val">SE · Lower Arm</span></div>
               <div className="side-row"><span className="side-lbl">Near</span><span className="side-val">City of Clearlake</span></div>
-              <div className="side-row"><span className="side-lbl">2024 juveniles</span><span className="side-val g">~4,000</span></div>
+              <div className="side-row"><span className="side-lbl">2024 juvenile hitch</span><span className="side-val g">~2,000</span></div>
               <div className="side-row"><span className="side-lbl">2024 cutoff</span><span className="side-val a">June 14</span></div>
             </div>
             <div className="side-card">

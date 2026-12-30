@@ -23,7 +23,7 @@ export const faqItems: { q: string; a: string; links?: { text: string; href: str
   },
   {
     q: "When and where can I see the spawning run?",
-    a: "Adult hitch migrate from Clear Lake into its tributaries to spawn each spring, roughly late February through mid-May, peaking in March and April. The most consistently active spawning creeks in recent years have been Adobe and Kelsey on the south shore, along with Manning, Forbes, Burns Valley, and Scotts Creek; in 2020 all 1,672 spawners counted lake-wide were in Kelsey Creek alone. Watch quietly from stream crossings, and never enter the water or disturb fish on spawning beds.",
+    a: "Adult hitch migrate from Clear Lake into its tributaries to spawn each spring, roughly late February through mid-May, peaking in March and April. The most consistently active spawning creeks in recent years have been Adobe and Kelsey on the south shore, along with Manning, Forbes, and Scotts Creek; in 2020 all 1,672 spawners counted lake-wide were in Kelsey Creek alone. Watch quietly from stream crossings, and never enter the water or disturb fish on spawning beds.",
   },
   {
     q: "How do I report a hitch sighting?",
