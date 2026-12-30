@@ -19,6 +19,42 @@ export const ARCHIVE: ArchiveEntry[] = [
      LAKE COUNTY WATERSHED PROTECTION DISTRICT
   ───────────────────────────────────────── */
   {
+    title: "District 2026 Visual Spawner Surveys of Clear Lake Hitch on Clear Lake Tributaries",
+    year: 2026,
+    source: "Lake County Watershed Protection District, Taylor Woodruff & Chris Childers (December 2026)",
+    agency: "LCWPD",
+    summary: "Third year of the District's annual hitch spawner survey, covering 14 sites on 10 tributaries from February 19 to May 29, 2026. Staff counted 131 adult hitch in Copsey, Forbes, and Hendricks creeks, compared with 266 in 2025 and 23 in 2024.",
+    takeaways: [
+      "131 adult hitch observed: 95 at Copsey Creek, 27 at Forbes Creek, and 9 at Hendricks Creek",
+      "Spawning started about four weeks earlier than in 2025, which may give eggs and larvae more time to develop before flows drop",
+      "Hitch first appeared in Copsey Creek once the water passed 13°C, were absent for five weeks after it cooled, and returned as it warmed",
+      "Forbes Creek had 182 fewer adults than in 2025 at the survey site, but spawning hitch and a large egg mass were found upstream, just below the Highway 29 culvert",
+      "Hitch in lower Copsey Creek spawned near nesting black bass, sunfish, and carp, which may prey on or compete with them",
+      "Pool Creek had no fish of any species for the third year in a row. The report recommends checking for barriers to fish passage"
+    ],
+    tags: ["spawning","monitoring","population","tributaries","temperature","bass predation","fish passage","2026"],
+    locations: ["forbes","scotts_sys","seigler_sys","burns","schindler"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18338"
+  },
+  {
+    title: "Community Science 2026 Visual Spawner Surveys of Clear Lake Hitch on Clear Lake Tributaries",
+    year: 2026,
+    source: "Lake County Watershed Protection District, Taylor Woodruff & Chris Childers (December 2026)",
+    agency: "LCWPD",
+    summary: "Second year of the District's community science spawner survey. Trained volunteers watched 36 sites on 25 tributaries from March 9 to May 17, 2026, and counted 1,152 adult hitch in six creeks.",
+    takeaways: [
+      "1,152 adult hitch observed: Adobe (1,017), Cooper (54), Cole (52), Manning (25), Clover (2), and Forbes (2)",
+      "Adobe Creek at Big Valley Road had the largest counts, with 500 hitch on both March 9 and March 16",
+      "The total is lower than the 3,347 counted in 2025, but the report says not to read this as a drop in population. Spawning began before the 2026 survey started, so the early part of the run was missed",
+      "Volunteers photographed hitch in Adobe and Thompson creeks on March 2, a week before the survey began",
+      "No hitch were seen at the other sites, including Kelsey Creek. That does not prove they were absent",
+      "District staff reviewed volunteer sightings and confirmed the large March 16 count in the field"
+    ],
+    tags: ["spawning","community science","monitoring","adobe","manning","tributaries","2026","citizen science"],
+    locations: ["adobe","kelsey","manning","thompson","forbes","cole","burns","schindler","seigler_sys","scotts_sys"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18337"
+  },
+  {
     title: "District 2025 Visual Spawner Surveys of Clear Lake Hitch on Clear Lake Tributaries",
     year: 2025,
     source: "Lake County Watershed Protection District, Taylor Woodruff & Chris Childers",
@@ -1030,9 +1066,10 @@ export const ARCHIVE: ArchiveEntry[] = [
     agency: "Bureau of Reclamation",
     summary: "An identification guide to the eggs, larvae, and juveniles of minnow species in the Sacramento-San Joaquin Delta and Suisun Bay. Hitch is one of the species covered.",
     takeaways: [
-      "Provides identification keys for the early life stages of 11 minnow species",
-      "Describes the spawning habits, development, and life history of each species, with the most detail on splittail",
-      "Covers Delta populations, not Clear Lake"
+      "Pages 38 to 41 cover hitch spawning, eggs, larvae, juveniles, and life history, with detailed drawings and photographs of early life stages",
+      "Includes three identification keys for young minnows in the Delta: newly hatched to early larvae, late larvae to prejuveniles, and early juveniles",
+      "Also covers goldfish, red shiner, common carp, California roach, hardhead, golden shiner, Sacramento blackfish, fathead minnow, splittail, and Sacramento pikeminnow",
+      "Describes hitch as a species, not the Clear Lake subspecies specifically"
     ],
     tags: ["life history","larvae","juveniles","identification","splittail"],
     url: "https://calisphere.org/item/ark:/86086/n21g0kzp/"
