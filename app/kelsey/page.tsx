@@ -37,7 +37,7 @@ export default function KelseyPage() {
                 <span className="hero-badge b-green">Active Spawning</span>
                 <span className="hero-badge b-blue">Priority Tributary</span>
                 <span className="hero-badge b-blue">USGS Gauged</span>
-                <span className="hero-badge b-amber">Barrier Removal</span>
+                <span className="hero-badge b-amber">Passage Barrier</span>
               </div>
               <h1>Kelsey Creek<br /><em>Most Important Spawning Trib</em></h1>
               <p className="hero-sub">In 2020, every single one of the 1,672 hitch counted across all of Clear Lake was found here, in Kelsey Creek alone. No other tributary produced a single adult that spring.</p>
@@ -70,7 +70,7 @@ export default function KelseyPage() {
             <div className="stat"><div className="stat-num">2020</div><div className="stat-label">Year Kelsey held ALL spawners</div></div>
             <div className="stat"><div className="stat-num g">1,672</div><div className="stat-label">Hitch: exclusively here in 2020</div></div>
             <div className="stat"><div className="stat-num">12+</div><div className="stat-label">Years of USGS flow monitoring</div></div>
-            <div className="stat"><div className="stat-num a">1</div><div className="stat-label">Major barrier: removal in progress</div></div>
+            <div className="stat"><div className="stat-num a">1</div><div className="stat-label">Major barrier: removal not started</div></div>
           </div>
         </div>
 
@@ -123,7 +123,7 @@ export default function KelseyPage() {
               <div className="side-row"><span className="side-lbl">Spawning</span><span className="side-val g">Active, confirmed</span></div>
               <div className="side-row"><span className="side-lbl">Last adults</span><span className="side-val">2025</span></div>
               <div className="side-row"><span className="side-lbl">USGS gauge</span><span className="side-val">11449500 ✓</span></div>
-              <div className="side-row"><span className="side-lbl">Barrier</span><span className="side-val a">Removal underway</span></div>
+              <div className="side-row"><span className="side-lbl">Barrier</span><span className="side-val a">Removal not started</span></div>
               <div className="side-row"><span className="side-lbl">Groundwater</span><span className="side-val a">Orders issued &apos;24</span></div>
             </div>
             <div className="side-card">

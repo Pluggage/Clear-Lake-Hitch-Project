@@ -16,6 +16,7 @@ const statusStyle: Record<Status, string> = {
   Planning: 'bg-sky-100 text-sky-900',
   Funded: 'bg-slate-200 text-slate-800',
   'Awaiting contract': 'bg-amber-100 text-amber-900',
+  'Not started': 'bg-amber-100 text-amber-900',
 }
 
 const statusMeaning: { status: Status; meaning: string }[] = [
@@ -23,6 +24,7 @@ const statusMeaning: { status: Status; meaning: string }[] = [
   { status: 'Planning', meaning: 'studies, design, or permits' },
   { status: 'Funded', meaning: 'money awarded, current progress not confirmed' },
   { status: 'Awaiting contract', meaning: 'approved, grant contract not signed when last reported' },
+  { status: 'Not started', meaning: 'money awarded, but work has not begun' },
 ]
 
 function StatusBadge({ status }: { status: Status }) {
@@ -114,7 +116,7 @@ export default function ProjectsPage() {
               ))}
             </ul>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Amounts and statuses come from the linked sources, and each status shows how recent it is. &ldquo;Not
+              Amounts come from the linked sources. Statuses come from those sources or from local agency staff. &ldquo;Not
               confirmed&rdquo; means we found no public source for it. This list may be missing projects.{' '}
               <Link href="/about" className="underline" style={{ color: 'var(--lake)' }}>
                 Send us a correction or addition

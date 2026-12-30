@@ -914,7 +914,7 @@ export const ARCHIVE: ArchiveEntry[] = [
     takeaways: [
       "Rancheria Road bridge apron and recently constructed rock weirs on Middle Creek identified as significant migration barriers",
       "Middle Creek assessed as 'ideal candidate for fish passage remediation', lower reaches show safe passage potential, sufficient riparian cover, and appropriate spawning gravels",
-      "Kelsey Creek Main Street barrier identified. The Main Street fish ladder removal/replacement project now underway is a direct descendant of this 2006 assessment",
+      "Kelsey Creek Main Street barrier identified. The funded project to replace the Main Street fish ladder, which has not started, is a direct descendant of this 2006 assessment",
       "Clover Creek bypass also assessed, now an active CLH spawning site documented in 2025 Community Science survey",
       "References the Clear Lake splittail as a prior local extinction caused by passage barrier impacts, used as justification for urgency"
     ],

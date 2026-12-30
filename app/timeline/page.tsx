@@ -742,8 +742,8 @@ const timelineData: TimelineEra[] = [
       {
         year: "Ongoing",
         yearClass: "good",
-        title: "Cole Creek Restoration: 1.55 miles; Main Street barrier removal on Kelsey",
-        detail: "The Cole Creek Restoration Project aims to restore 1.55 miles of spawning habitat. The Main Street barrier on Kelsey Creek is being removed. These physical habitat improvements address one of the most direct threats to hitch spawning success.",
+        title: "Cole Creek restoration in design; Kelsey Creek barrier removal not started",
+        detail: "The Cole Creek Restoration Project aims to restore 1.55 miles of spawning habitat and is now in planning and design. Removal of the Main Street barrier on Kelsey Creek has been funded, but work has not started. Both projects would address one of the most direct threats to hitch spawning success.",
         tags: ["restoration", "cole creek", "barrier removal"]
       },
       {

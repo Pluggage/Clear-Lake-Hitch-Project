@@ -32,7 +32,7 @@ export const infoCards: { variant: '' | 'grn' | 'amb' | 'red'; title: string; bo
 ]
 
 export const barriers: { tag: string; tagClass: 'good' | 'warn' | 'critical'; title: string; body: string }[] = [
-  { tag: 'In Progress', tagClass: 'good', title: 'Main Street Barrier Removal', body: 'The Main Street crossing in downtown Kelseyville is a documented migration barrier. A removal project is underway. When complete, it will open additional upstream spawning habitat and reduce delay-related mortality.' },
+  { tag: 'Not Started', tagClass: 'warn', title: 'Main Street Barrier Removal', body: 'The Main Street crossing in downtown Kelseyville is a documented migration barrier. A removal project has been funded, but work has not started. When complete, it would open additional upstream spawning habitat and reduce delay-related mortality.' },
   { tag: 'Monitoring Orders 2024', tagClass: 'warn', title: 'Big Valley Groundwater Pumping', body: 'Agricultural pumping in the Big Valley Basin can rapidly dry the lower creek during spawning and rearing windows. The CA State Water Board issued 2024 reporting orders for major pumpers, a first step toward regulatory protection.' },
   { tag: 'Critical Risk', tagClass: 'critical', title: 'Late-Season Flow Cutoff', body: 'In 2021, catastrophic drought left only 120 hitch lake-wide as tributaries ran dry. Juveniles rearing in the creek were stranded when flow ceased. The Hitch Rescue Team responds to these events. Always call (707) 263-2344 if you spot stranded fish.' },
 ]

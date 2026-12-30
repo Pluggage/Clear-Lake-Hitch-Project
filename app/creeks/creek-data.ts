@@ -117,7 +117,7 @@ export const creeks: Creek[] = [
     image: '/creek-photos/kelsey/09.webp',
     location: 'South shore, Clear Lake State Park',
     description: 'In 2020 every single one of the 1,672 hitch observed lake-wide was here. The most critical active spawning tributary. USGS gauged.',
-    tags: [{ label: '#1 Active', variant: 'active' }, { label: 'Barrier removal', variant: 'restore' }],
+    tags: [{ label: '#1 Active', variant: 'active' }, { label: 'Barrier removal funded', variant: 'restore' }],
   },
   {
     href: '/creek/lucerne', name: 'Lucerne Creek', searchName: 'lucerne creek', status: 'none',

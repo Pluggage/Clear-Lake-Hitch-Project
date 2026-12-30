@@ -4,7 +4,7 @@
 /** Shown on the page. Update it whenever the entries are re-checked. */
 export const LAST_CHECKED = "December 30, 2026"
 
-export type Status = "Underway" | "Planning" | "Funded" | "Awaiting contract"
+export type Status = "Underway" | "Planning" | "Funded" | "Awaiting contract" | "Not started"
 
 export interface Project {
   name: string
@@ -29,9 +29,14 @@ const BRC_REPORT = {
   label: "Blue Ribbon Committee draft 2025 report",
   href: "https://resources.ca.gov/-/media/CNRA-Website/Files/Initiatives/Blue-Ribbon-Committee-for-the-Rehabilitation-of-Clear-Lake/12-18-25-BRC-Annual-Report-_v1.pdf",
 }
-const COUNTY_POSTER = {
-  label: "County Hitch Program poster, Nov 2025",
-  href: "https://www.lakecountyca.gov/DocumentCenter/View/12890/Clear-Lake-Hitch-Program-Poster-Nov2025",
+// Attachment 2 (page 21) lists the state grant amount for each task.
+const COUNTY_GRANT_TASKS = {
+  label: "County grant task list, 2024",
+  href: "https://www.lakecountyca.gov/DocumentCenter/View/12488",
+}
+const COUNTY_WRA_AGREEMENTS = {
+  label: "County board item on the WRA agreements, March 2026",
+  href: "https://countyoflake.legistar.com/LegislationDetail.aspx?ID=7949675&GUID=8F97BCED-1263-4CEA-A85C-83DEC536634B",
 }
 const COUNTY_STREAMS = {
   label: "County Stream Restoration page",
@@ -59,8 +64,8 @@ export const projectGroups: ProjectGroup[] = [
         lead: "Big Valley Band of Pomo Indians",
         funder: "CDFW (Proposition 1); California Natural Resources Agency (Proposition 68)",
         amount: "$350,000 for planning (2022), plus $626,000 for restoration",
-        status: "Awaiting contract",
-        statusDetail: "The $626,000 award was listed as awaiting contract in December 2025. No construction date found.",
+        status: "Not started",
+        statusDetail: "Work has not started. The $626,000 award was listed as awaiting contract in December 2025.",
         sources: [
           { label: "CDFW awards, June 2022", href: "https://wildlife.ca.gov/News/Archive/cdfw-awards-26-million-for-ecosystem-and-watershed-restoration-protection-and-scientific-study-projects-statewide" },
           BRC_REPORT,
@@ -68,28 +73,49 @@ export const projectGroups: ProjectGroup[] = [
         ],
       },
       {
-        name: "Tule Lake and Scotts Creek fish passage assessment",
+        name: "Tule Lake and Scotts Creek fish passage assessment and Scotts Valley flood reduction plan",
         summary:
-          "Studies how water moves between Tule Lake and Scotts Creek, identifies barriers, and prepares designs and permits for removing or replacing them.",
+          "Studies how water moves between Tule Lake and Scotts Creek, identifies barriers, and prepares designs and permits for removing or replacing them. It also includes a plan to reduce flooding in Scotts Valley.",
         lead: "Lake County Watershed Protection District",
         funder: "California Wildlife Conservation Board",
-        amount: "$1,055,050 (part of a $2,730,970 grant)",
+        amount: "$1,055,050 (part of a $2,730,970 grant). The flood plan adds $100,000 from outside the grant.",
         status: "Planning",
-        statusDetail: "Baseline conditions and conceptual designs were presented in November 2026.",
-        sources: [COUNTY_POSTER, COUNTY_STREAMS],
+        statusDetail: "WRA is contracted for planning and design. Baseline conditions and conceptual designs were presented in November 2026.",
+        sources: [
+          COUNTY_GRANT_TASKS,
+          { label: "County request for proposals, 2025", href: "https://www.lakecountyca.gov/DocumentCenter/View/14903" },
+          COUNTY_WRA_AGREEMENTS,
+          COUNTY_STREAMS,
+        ],
       },
       {
-        name: "Highland Creek water use study and Bell Hill Road culvert",
+        name: "Highland Creek Conjunctive Use Assessment",
         summary:
-          "Looks at changing how Highland Springs Reservoir stores and releases water to improve flows, and plans the removal of the Adobe Creek barrier at Bell Hill Road.",
+          "Looks at changing how Highland Springs Reservoir stores and releases water, so that Highland and Adobe creeks keep flowing while hitch spawn.",
         lead: "Lake County Watershed Protection District",
         funder: "California Wildlife Conservation Board",
-        amount: "$1,267,950 (part of the same $2,730,970 grant)",
+        amount: "$703,000 (part of the same $2,730,970 grant)",
         status: "Planning",
-        statusDetail: "Listed as a funded planning task in November 2025.",
+        statusDetail: "WRA is contracted for planning and design. The agreement went to the County board in March 2026.",
         sources: [
-          COUNTY_POSTER,
+          COUNTY_GRANT_TASKS,
+          COUNTY_WRA_AGREEMENTS,
           { label: "State environmental filing, Feb 2024", href: "https://ceqanet.lci.ca.gov/2024020705" },
+        ],
+      },
+      {
+        name: "Bell Hill Road at Adobe Creek Culvert Replacement Project",
+        summary:
+          "Plans a replacement for the Bell Hill Road crossing over Adobe Creek, where nine culverts block hitch, collect sediment, and add to flooding.",
+        lead: "Lake County Watershed Protection District",
+        funder: "California Wildlife Conservation Board",
+        amount: "$564,950 (part of the same $2,730,970 grant)",
+        status: "Planning",
+        statusDetail: "Balance Hydrologics is contracted for planning and design. The agreement went to the County board in July 2026.",
+        sources: [
+          COUNTY_GRANT_TASKS,
+          { label: "County request for proposals, May 2026", href: "https://www.lakecountyca.gov/bids.aspx?bidID=147" },
+          { label: "County board item, July 2026", href: "https://countyoflake.legistar.com/LegislationDetail.aspx?ID=8144753&GUID=6924E33A-8B6E-4863-9600-A48B217D752C" },
         ],
       },
       {
@@ -97,10 +123,15 @@ export const projectGroups: ProjectGroup[] = [
         summary:
           "Aims to restore 1.55 miles of hitch spawning habitat by improving flows, reducing sediment barriers, and addressing local flooding.",
         lead: "Lake County Watershed Protection District",
-        funder: "Not confirmed",
+        funder: "CDFW",
+        amount: "Up to $500,122, for planning and design",
         status: "Planning",
-        statusDetail: "Funded for planning, engineering, and design as of November 2025.",
-        sources: [COUNTY_POSTER],
+        statusDetail: "FlowWest is contracted for planning and design, which is due by March 2028. Money for construction has not been found yet.",
+        sources: [
+          { label: "County board item on the grant, Sept 2025", href: "https://countyoflake.legistar.com/LegislationDetail.aspx?ID=7648717&GUID=4F4C215E-2D0A-4ECA-96E8-959261B4039B" },
+          { label: "County board item on FlowWest, Aug 2026", href: "https://countyoflake.legistar.com/LegislationDetail.aspx?ID=8156064&GUID=0AE838FB-19D8-452C-9FFD-8DE811B11AAF" },
+          { label: "Neighbors' project page", href: "https://colecreekflooding.com/plan/" },
+        ],
       },
       {
         name: "Tejada Ranch Habitat Management Project",
@@ -122,9 +153,11 @@ export const projectGroups: ProjectGroup[] = [
           "Restores 2.9 acres in the Clover Creek diversion channel by removing sediment and invasive plants and planting natives, to improve flow and hitch habitat.",
         lead: "Lake County Watershed Protection District",
         funder: "Caltrans mitigation funds",
+        amount: "$123,750 contract for the fall 2026 channel work. Total funding not confirmed.",
         status: "Underway",
-        statusDetail: "Scheduled for 2024 to 2027, per a February 2025 County update.",
+        statusDetail: "Sediment and vegetation were removed in October 2026. The project was scheduled for 2024 to 2027.",
         sources: [
+          { label: "County board item, Oct 2026", href: "https://countyoflake.legistar.com/LegislationDetail.aspx?ID=8299089&GUID=CCF703E2-D3E9-427B-865C-1F8FE09D1A18" },
           { label: "County update, Feb 2025", href: "https://www.lakecountyca.gov/DocumentCenter/View/13752" },
         ],
       },
@@ -233,20 +266,20 @@ export const projectGroups: ProjectGroup[] = [
         lead: "Habematolel Pomo of Upper Lake",
         funder: "CDFW",
         status: "Underway",
-        statusDetail: "Tagging and antenna work were described as active in November 2025.",
+        statusDetail: "Still active going into the 2027 season.",
         sources: [
           { label: "CDFW hitch commitments", href: "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=211161" },
-          COUNTY_POSTER,
         ],
       },
       {
         name: "Groundwater and stream flow study",
         summary: "Analyzes how groundwater and surface water interact in the Clear Lake watershed. O'Connor Environmental is doing the work.",
         lead: "State Water Resources Control Board",
-        funder: "Not confirmed",
+        funder: "State Water Resources Control Board",
         status: "Underway",
-        statusDetail: "A draft report is expected in 2027.",
+        statusDetail: "The study runs from 2023 through 2027. A draft report is expected in 2027.",
         sources: [
+          { label: "State Water Board hitch page", href: "https://waterboards.ca.gov/clearlakehitch/" },
           { label: "CDFW summary, Jan 2026", href: "https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=241257" },
         ],
       },
@@ -314,9 +347,10 @@ export const projectGroups: ProjectGroup[] = [
         lead: "County of Lake",
         funder: "California Natural Resources Agency; federal block grant funds",
         amount: "$404,000 (state), plus more than $1 million in federal and local matching funds",
-        status: "Funded",
-        statusDetail: "Federal environmental review was approved in April 2026. Current progress not confirmed.",
+        status: "Underway",
+        statusDetail: "The buoys were installed in September 2026. The first full season of use is 2027.",
         sources: [
+          { label: "LG Sonic update, Oct 2026", href: "https://www.lgsonic.com/clear-lake-harmful-algal-bloom-mitigation/" },
           BRC_REPORT,
           { label: "State environmental filing, 2026", href: "https://ceqanet.lci.ca.gov/2026050086" },
         ],

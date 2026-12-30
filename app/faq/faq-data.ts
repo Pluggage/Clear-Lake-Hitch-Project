@@ -52,7 +52,7 @@ export const faqItems: { q: string; a: string; links?: { text: string; href: str
   },
   {
     q: "What is being done to save the hitch?",
-    a: "A broad coalition works on several fronts: annual visual spawner surveys (CDFW, the Lake County Watershed Protection District, tribal agencies, and community scientists), CDFW in-lake mark-recapture estimates, and USGS gillnet monitoring since 2017. Tribal-led programs are central, including carp and goldfish removal (Robinson Rancheria with Rojas Fisheries), a hitch tagging study tracking migration (Habematolel Pomo of Upper Lake), and cyanotoxin monitoring (Big Valley Rancheria). Habitat work includes the Cole Creek restoration project and barrier removal on Kelsey Creek.",
+    a: "A broad coalition works on several fronts: annual visual spawner surveys (CDFW, the Lake County Watershed Protection District, tribal agencies, and community scientists), CDFW in-lake mark-recapture estimates, and USGS gillnet monitoring since 2017. Tribal-led programs are central, including carp and goldfish removal (Robinson Rancheria with Rojas Fisheries), a hitch tagging study tracking migration (Habematolel Pomo of Upper Lake), and cyanotoxin monitoring (Big Valley Rancheria). Habitat projects include the Cole Creek restoration, now in design, and a funded barrier removal on Kelsey Creek that has not started.",
   },
   {
     q: "Has there been any good news for the hitch?",
