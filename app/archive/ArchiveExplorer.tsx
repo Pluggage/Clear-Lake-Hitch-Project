@@ -5,6 +5,7 @@ import { ARCHIVE } from './archive-data'
 
 const YEARS = [
   { val: 'all', label: 'All years' },
+  { val: '2026', label: '2026' },
   { val: '2025', label: '2025' },
   { val: '2024', label: '2024' },
   { val: '2023', label: '2023' },
@@ -18,6 +19,7 @@ const TOPICS = [
   { tag: 'habitat', label: 'Habitat' },
   { tag: 'invasive species', label: 'Invasive species' },
   { tag: 'water quality', label: 'Water quality / DO' },
+  { tag: 'state listing', label: 'State listing' },
   { tag: 'federal listing', label: 'Federal listing' },
   { tag: 'policy', label: 'Policy / Emergency' },
   { tag: 'fish rescue', label: 'Fish rescues' },
@@ -39,6 +41,7 @@ const AGENCIES = [
 export function ArchiveExplorer() {
   const [q, setQ] = useState('')
   const [year, setYear] = useState('all')
+  const [sort, setSort] = useState<'newest' | 'oldest'>('newest')
   const [tags, setTags] = useState<string[]>([])
   const [agencies, setAgencies] = useState<string[]>([])
   const [open, setOpen] = useState<'year' | 'topic' | 'agency' | null>(null)
@@ -82,7 +85,9 @@ export function ArchiveExplorer() {
       if (!blob.includes(q.toLowerCase().trim())) return false
     }
     return true
-  })
+  }).sort((a, b) => b.year - a.year)
+  // Entries within a year are stored latest first, so reversing keeps them in date order.
+  if (sort === 'oldest') results.reverse()
 
   const yearLabel = YEARS.find((y) => y.val === year)?.label
   const countLabel = results.length === 0 ? '0 results' : `${results.length} report${results.length !== 1 ? 's' : ''}`
@@ -135,8 +140,16 @@ export function ArchiveExplorer() {
                 ))}
               </div>
             </div>
+            {/* Sort */}
+            <label className="sort-control">
+              Sort by year
+              <select value={sort} onChange={(e) => setSort(e.target.value as 'newest' | 'oldest')}>
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </label>
           </div>
-          <div className="results-count">{countLabel}</div>
+          <div className="results-count" aria-live="polite">{countLabel}</div>
         </div>
       </div>
 
@@ -158,7 +171,11 @@ export function ArchiveExplorer() {
                 {e.tags.map((t) => <span key={t} className="etag">{t}</span>)}
                 {(e.locations || []).map((l) => <span key={l} className="etag loc">{l.replace('_', ' ')}</span>)}
               </div>
-              <a href={e.url} target="_blank" rel="noopener noreferrer" className="entry-link">View report ↗</a>
+              <div className="entry-links">
+                {(e.links || [{ label: 'View report', url: e.url }]).map((l) => (
+                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="entry-link">{l.label} ↗</a>
+                ))}
+              </div>
             </div>
           ))
         )}

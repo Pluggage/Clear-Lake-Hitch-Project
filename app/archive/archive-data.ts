@@ -9,6 +9,8 @@ export interface ArchiveEntry {
   tags: string[]
   locations?: string[]
   url: string
+  /** Set when an entry covers more than one document; replaces the single "View report" button. */
+  links?: { label: string; url: string }[]
 }
 
 export const ARCHIVE: ArchiveEntry[] = [
@@ -886,21 +888,820 @@ export const ARCHIVE: ArchiveEntry[] = [
   },
 
   /* ─────────────────────────────────────────
+     RESEARCH ARTICLES AND HISTORICAL REPORTS
+  ───────────────────────────────────────── */
+  {
+    title: "Instream Flow Evaluation: Clear Lake Hitch Passage in Tributaries of the Clear Lake Watershed, Lake County",
+    year: 2026,
+    source: "California Department of Fish and Wildlife, Stream Evaluation Report 2026-01 (May 2026)",
+    agency: "CDFW",
+    summary: "CDFW modeled how much water six spawning tributaries need for hitch to swim through their shallowest sections. The study was required by Executive Order N-5-23 and is meant to inform water management decisions in the watershed.",
+    takeaways: [
+      "Minimum passage flows ranged from 27 cubic feet per second (cfs) in Manning Creek to 140 cfs in upper Scotts Creek",
+      "Upstream migration needs: Adobe 52 cfs, Cole 32 cfs, Kelsey 70 cfs, Manning 27 cfs, Middle 90 cfs, Scotts 140 cfs",
+      "Lower flows were set for the downstream return on the four longest creeks: Adobe 36 cfs, Kelsey 32 cfs, Middle 61 cfs, Scotts 47 cfs",
+      "A debris barrier on Cole Creek would have raised its passage flow from 32 to 90 cfs if it had not been cleared in December 2025",
+      "These flows may not occur naturally every year, but CDFW says they should be prioritized for protection when they do"
+    ],
+    tags: ["streamflow","fish passage","barriers","habitat","spawning","tributaries","CDFW"],
+    locations: ["adobe","cole","kelsey","manning","scotts_sys"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17431"
+  },
+  {
+    title: "Summary of the 2026 Clear Lake Hitch Survey on Clear Lake",
+    year: 2026,
+    source: "California Department of Fish and Wildlife, Ben Ewing (July 2026)",
+    agency: "CDFW",
+    summary: "CDFW's in-lake mark-recapture survey ran from March 9 to May 21, 2026, at Holiday Harbor, Konocti Casino Harbor, Clear Lake State Park, and Soda Bay. Crews collected 2,957 hitch, the most in the eight years of the survey.",
+    takeaways: [
+      "2,957 hitch collected in 2026, compared with 2,776 in 2025, 969 in 2024, and 184 in 2019",
+      "Catch by site: Konocti Casino Harbor 1,477, Holiday Harbor 1,189, Clear Lake State Park 291, Soda Bay 0",
+      "The two relative population estimates for the sampled sites were about 332,000 and 305,000 fish, both lower than in 2025",
+      "Only 11 marked fish were recaptured, so the margins of error are wide and the true number could be quite different",
+      "A fourth straight year of full lake levels made the shoreline easier to sample and may have raised the count"
+    ],
+    tags: ["population","mark-recapture","in-lake","abundance estimate","electrofishing","CDFW"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17285"
+  },
+  {
+    title: "Eye Lenses Reveal Ontogenetic Trophic and Habitat Shifts in an Imperiled Fish, Clear Lake Hitch (Lavinia exilicauda chi)",
+    year: 2021,
+    source: "Young, Larwood, Clause, Bell-Tilcock, Whitman, Johnson & Feyrer, Canadian Journal of Fisheries and Aquatic Sciences 79(1)",
+    agency: "USGS",
+    summary: "A fish's eye lens grows in layers that keep a chemical record of what it ate. Researchers read those layers to trace how hitch change their diet and habitat over their lives.",
+    takeaways: [
+      "Diet shifts lined up with moves between three habitats: tributary streams, the shallow nearshore lake, and the open lake",
+      "Each habitat plays a different role: streams for spawning, the nearshore for rearing, and open water for growth",
+      "The method can help show which habitats matter at each life stage, which is useful for managing the species"
+    ],
+    tags: ["life history","diet","stable isotopes","habitat","juveniles","USGS"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17893"
+  },
+  {
+    title: "First Record of Pughead Deformity in the Threatened Clear Lake Hitch",
+    year: 2020,
+    source: "Kathan, Young & Feyrer, California Fish and Wildlife 106(2):186-190",
+    agency: "USGS",
+    summary: "USGS biologists describe two hitch from the Upper Arm of Clear Lake, caught in 2017 and 2019, with a skull deformity called pugheadedness: a steep forehead, bulging eyes, and a shortened upper jaw.",
+    takeaways: [
+      "2 of 644 hitch examined over three years had the deformity, about 0.3 percent",
+      "The 2017 fish was well underweight for its length, while the 2019 fish was close to normal",
+      "No cause was identified. The authors note that pollution, low oxygen, and high water temperatures have been linked to deformities in other fish",
+      "More sampling is needed to know how common the condition is"
+    ],
+    tags: ["deformity","fish health","water quality","mercury","dissolved oxygen","USGS"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17894"
+  },
+  {
+    title: "Observations of the Spawning Ecology of the Imperiled Clear Lake Hitch",
+    year: 2019,
+    source: "Frederick Feyrer, California Fish and Game 105(4):225-232",
+    agency: "USGS",
+    summary: "A detailed description of hitch spawning and resting in Kelsey Creek on April 1, 2018, recorded from a bridge and with an underwater camera.",
+    takeaways: [
+      "Spawning took place in a shallow run about 0.25 m deep, over clean gravel and cobble, at an average water temperature of 13°C",
+      "Groups of 2 to 6 fish spawned in short bursts, with one or more males alongside each female",
+      "Eggs sank quickly into gaps between the rocks",
+      "Fish that were not spawning rested in schools in slower pools and along the margins",
+      "Spawning in very shallow water as flows drop puts eggs and young at risk of drying out or stranding"
+    ],
+    tags: ["spawning","habitat","behavior","kelsey","USGS"],
+    locations: ["kelsey"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17430"
+  },
+  {
+    title: "Using the Distinct Population Segment (DPS) Concept to Protect Fishes with Low Levels of Genomic Differentiation: Conservation of an Endemic Minnow (Hitch)",
+    year: 2019,
+    source: "Baumsteiger, Young & Moyle, Transactions of the American Fisheries Society 148(2):406-416",
+    summary: "A genetic study of California's three hitch subspecies (Sacramento, Monterey, and Clear Lake) and whether the Clear Lake hitch can qualify for federal protection when the genetic differences are small.",
+    takeaways: [
+      "Genomic data showed separate populations but only weak support for calling them subspecies",
+      "The authors conclude all three still qualify as distinct population segments, a category the federal Endangered Species Act can protect",
+      "Their reasons include long isolation, physical differences, the value of genetic diversity, and high cultural value"
+    ],
+    tags: ["genetics","taxonomy","federal listing","ESA","conservation"],
+    locations: ["lake"],
+    url: "https://academic.oup.com/tafs/article-abstract/148/2/406/7819447?redirectedFrom=fulltext",
+    links: [
+      { label: "View abstract", url: "https://academic.oup.com/tafs/article-abstract/148/2/406/7819447?redirectedFrom=fulltext" }
+    ]
+  },
+  {
+    title: "Clear Lake Hitch Barrier Assessment Monitoring: Spring 2016",
+    year: 2016,
+    source: "California Department of Fish and Wildlife, Ben Ewing",
+    agency: "CDFW",
+    summary: "CDFW and volunteers from the Robinson and Big Valley Rancherias checked 11 stream crossings and structures between March 3 and April 27, 2016, for obstacles to migrating hitch.",
+    takeaways: [
+      "About 30 hitch were seen above the culvert on Alley Creek at Sam Alley Ridge Road, where there was no barrier",
+      "A barrier was found on Seigler Canyon Creek near Highways 29 and 53, where the channel is narrow and steep",
+      "Possible barriers were noted on Lyons, Scotts, and Clover creeks",
+      "The Kelsey Creek fish ladder at Main Street was likely not being used because of the large drop at its lower end"
+    ],
+    tags: ["barriers","fish passage","kelsey","tributaries","tribal collaboration","CDFW"],
+    locations: ["kelsey","scotts_sys","seigler_sys"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18083"
+  },
+  {
+    title: "Spatiotemporal Trends in Fish Mercury from a Mine-Dominated Ecosystem: Clear Lake, California",
+    year: 2008,
+    source: "Suchanek et al., Ecological Applications 18(8 Supplement)",
+    summary: "A long-term study of mercury in Clear Lake fish and its connection to the Sulphur Bank Mercury Mine, a federal Superfund site. It focused on silversides, carp, channel catfish, and largemouth bass, not hitch.",
+    takeaways: [
+      "Mercury in silversides and bass fell with distance from the mine, which points to the mine as a source",
+      "Levels in fish had not dropped significantly in the 12 years after the 1992 cleanup work",
+      "Some largemouth bass exceeded all of the national health guidelines the authors compared",
+      "11 of 18 fish species surveyed were less abundant closer to the mine"
+    ],
+    tags: ["mercury","water quality","contaminants","Sulphur Bank Mine"],
+    locations: ["lake"],
+    url: "https://esajournals.onlinelibrary.wiley.com/doi/10.1890/06-1900.1",
+    links: [
+      { label: "View abstract", url: "https://esajournals.onlinelibrary.wiley.com/doi/10.1890/06-1900.1" }
+    ]
+  },
+  {
+    title: "Early Life Stages and Life Histories of Cyprinid Fish in the Sacramento-San Joaquin Delta, California: with Emphasis on Spawning by Splittail, Pogonichthys macrolepidotus",
+    year: 2007,
+    source: "Wang & Reyes, U.S. Bureau of Reclamation, Tracy Fish Facility Studies Volume 32 (April 2007)",
+    agency: "Bureau of Reclamation",
+    summary: "An identification guide to the eggs, larvae, and juveniles of minnow species in the Sacramento-San Joaquin Delta and Suisun Bay. Hitch is one of the species covered.",
+    takeaways: [
+      "Provides identification keys for the early life stages of 11 minnow species",
+      "Describes the spawning habits, development, and life history of each species, with the most detail on splittail",
+      "Covers Delta populations, not Clear Lake"
+    ],
+    tags: ["life history","larvae","juveniles","identification","splittail"],
+    url: "https://calisphere.org/item/ark:/86086/n21g0kzp/"
+  },
+  {
+    title: "Swimming Performances of Four California Stream Fishes: Temperature Effects",
+    year: 2000,
+    source: "Myrick & Cech, Environmental Biology of Fishes 58",
+    agency: "UC Davis",
+    summary: "A laboratory comparison of how fast hitch, hardhead, Sacramento pikeminnow, and Sacramento sucker can swim at 10, 15, and 20°C.",
+    takeaways: [
+      "Hitch swam slower in cold water (10°C) than in warm water (20°C)",
+      "At 20°C, hitch were about 11 percent faster than the other three species",
+      "The authors recommend that water moving toward diversions not exceed 0.3 meters per second where hitch 20 to 30 cm long are present"
+    ],
+    tags: ["swimming performance","temperature","water diversions","fish passage"],
+    url: "https://link.springer.com/article/10.1023/A:1007649931414",
+    links: [
+      { label: "View abstract", url: "https://link.springer.com/article/10.1023/A:1007649931414" }
+    ]
+  },
+  {
+    title: "Biological Monitoring for Mercury within a Community with Soil and Fish Contamination",
+    year: 1997,
+    source: "Harnly et al., Environmental Health Perspectives 105(4):424-429",
+    summary: "A public health study of mercury exposure among tribal members living next to the inactive Sulphur Bank Mercury Mine at Clear Lake. It looked at people, not at hitch.",
+    takeaways: [
+      "Urine tests were at background levels, so exposure from soil and dust was not substantial",
+      "Organic mercury in blood averaged 15.6 micrograms per liter, compared with about 2 in people who do not eat fish",
+      "Blood mercury rose with the amount of fish eaten",
+      "The authors call for protective public health efforts for this and similar communities"
+    ],
+    tags: ["mercury","public health","tribal","water quality","contaminants","Sulphur Bank Mine"],
+    locations: ["lake"],
+    url: "https://pubs.acs.org/evhpaz/article-pdf/105/4/424/66044990/ehp.97105424.pdf"
+  },
+  {
+    title: "Clear Lake Electrofishing Survey, April 2, 1987",
+    year: 1987,
+    source: "California Department of Fish and Game, John Emig (memorandum dated May 20, 1988)",
+    agency: "CDFW",
+    summary: "A one-evening boat electrofishing survey meant to assess black crappie. Wind limited it to protected water at Clearlake Oaks and Rattlesnake Island.",
+    takeaways: [
+      "Hitch were the most numerous fish counted at both stations where all species were tallied",
+      "39 hitch were caught in the Clearlake Oaks channels and 13 at Rattlesnake Island",
+      "Hitch measured 146 to 394 mm in fork length",
+      "Threadfin shad were the most abundant fish overall but were not counted. Only one black crappie was caught"
+    ],
+    tags: ["general survey","electrofishing","in-lake","historical","CDFW"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18229"
+  },
+  {
+    title: "Hybridization between Hitch, Lavinia exilicauda, and Sacramento Blackfish, Orthodon microlepidotus, in San Luis Reservoir, California",
+    year: 1981,
+    source: "Moyle & Massingill, California Fish and Game 67(3):196-198",
+    summary: "The first report of adult crosses between hitch and Sacramento blackfish. Commercial fishermen noticed them in their catch at San Luis Reservoir in Merced County.",
+    takeaways: [
+      "Six hybrids caught in February 1977 were compared with nine hitch and nine blackfish",
+      "The hybrids fell between the two parent species in most body measurements",
+      "Their reproductive organs were small or malformed, so they were presumed unable to reproduce",
+      "The crosses probably came from eggs and milt mixing by accident where both species spawn"
+    ],
+    tags: ["hybridization","Sacramento blackfish","taxonomy","historical"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18114"
+  },
+  {
+    title: "Aspects of the Ecology of the Hitch, Lavinia exilicauda (Cyprinidae), a Persistent Native Cyprinid in Clear Lake, California",
+    year: 1980,
+    source: "Geary & Moyle, The Southwestern Naturalist",
+    agency: "UC Davis",
+    summary: "This study looked at whether hitch growth, diet, or egg production changed after Mississippi silversides, a competing plankton-eater, became established in Clear Lake.",
+    takeaways: [
+      "No changes were found after the silversides arrived",
+      "Hitch seem to avoid competing with silversides by living in open water after their earliest life stages",
+      "Egg counts were considerably lower than the earlier published estimate of 112,000 per female",
+      "Hitch was one of only four of the lake's 12 native fish species still present in large numbers"
+    ],
+    tags: ["life history","diet","fecundity","silverside","invasive species","historical"],
+    locations: ["lake"],
+    url: "https://www.jstor.org/stable/3670695?origin=crossref",
+    links: [
+      { label: "View abstract", url: "https://www.jstor.org/stable/3670695?origin=crossref" }
+    ]
+  },
+  {
+    title: "Early Development of the Hitch, Lavinia exilicauda, of Clear Lake, California",
+    year: 1965,
+    source: "Camm Swift, California Fish and Game 51(2):74-80",
+    summary: "The first detailed description of hitch development from egg to juvenile, with drawings. The eggs came from hitch spawning in Clear Lake tributaries in 1962 and 1963.",
+    takeaways: [
+      "Fertilized eggs are pale yellow, 2 to 2.25 mm across, and do not stick to surfaces",
+      "At about 62°F, eggs hatched in 7 days and the young swam freely at 14 days",
+      "That was faster than the 10 and 20 days estimated in 1948",
+      "A large dark spot at the base of the tail sets young hitch apart from the young of most other minnows"
+    ],
+    tags: ["life history","larvae","eggs","spawning","identification","historical"],
+    locations: ["seigler_sys"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18082"
+  },
+  {
+    title: "Commercial Freshwater Fisheries of California",
+    year: 1963,
+    source: "Sterling P. Davis, California Fish and Game 49(2)",
+    agency: "CDFW",
+    summary: "An overview of the seven freshwater fish sold commercially in California at the time, including hitch. It covers fishing methods, catches, and markets.",
+    takeaways: [
+      "Clear Lake had been the state's main producer since 1955",
+      "Hitch sold for the same price as Sacramento blackfish but made up only a small part of the catch",
+      "Hitch were trucked alive to markets in San Francisco's Chinatown",
+      "Carp led the 1960 catch by weight, and Sacramento blackfish led by value"
+    ],
+    tags: ["commercial fishery","history","carp","Sacramento blackfish","historical"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18081"
+  },
+  {
+    title: "Synonymy, Characters, and Variation of Gila crassicauda, a Rare Californian Minnow, with an Account of Its Hybridization with Lavinia exilicauda",
+    year: 1963,
+    source: "Robert Rush Miller, California Fish and Game 49(1):20-29",
+    summary: "A scientific description of the thicktail chub, a native minnow that once lived in Clear Lake and was close to extinction when this was written. It also documents natural crosses between the chub and hitch.",
+    takeaways: [
+      "The last known specimen was caught in the Sacramento River near Rio Vista in 1950",
+      "Museum specimens include a thicktail chub collected at Clear Lake in 1873",
+      "Only five chub-hitch hybrids were available to study",
+      "The author links the chub's decline to dams, irrigation, drained marshes, and introduced species"
+    ],
+    tags: ["thicktail chub","hybridization","native species","extinction","taxonomy","historical"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18126"
+  },
+  {
+    title: "The Status of the Native Fishes of Clear Lake, Lake County, California",
+    year: 1963,
+    source: "Cook, Moore & Conners, The Wasmann Journal of Biology 24(1), 1966 (field work 1961-1963)",
+    agency: "Lake County Mosquito Abatement District",
+    summary: "Results from three years of netting, from 1961 through 1963, compared with earlier accounts to show which native fish were holding on and which were disappearing.",
+    takeaways: [
+      "Hitch was the most abundant native fish in the lake, a rebound from its scarcity in the late 1940s",
+      "Large numbers of hitch ran up every passable creek in 1961 to 1963, but few were seen in the dry spring of 1964",
+      "Hitch were also seen spawning along rocky shorelines",
+      "Thicktail chub, trout, sucker, pikeminnow, splittail, and Sacramento perch had disappeared or were heading that way",
+      "The authors point to earlier drying of streams, introduced fish, and pollution"
+    ],
+    tags: ["general survey","native species","population","spawning","fish community","historical"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18228"
+  },
+  {
+    title: "Observations on the Spawning of Sacramento Hitch in a Lacustrine Environment",
+    year: 1960,
+    source: "J. B. Kimsey, California Fish and Game 46(2):211-215",
+    agency: "CDFW",
+    summary: "Early confirmed records of hitch spawning in Clear Lake itself instead of in a stream. At the time, Clear Lake hitch were classified as Sacramento hitch.",
+    takeaways: [
+      "Hitch spawned in wave-washed gravel at Lakeport in 1956 and at Clear Lake Oaks in 1957",
+      "Eggs collected at Clear Lake Oaks were hatched in a laboratory and confirmed as hitch",
+      "A farm pond in the Schindler Creek drainage held a large population with no stream access",
+      "Shore spawning did not make up for poor stream years. Egg predators such as carp may be one reason"
+    ],
+    tags: ["spawning","in-lake","habitat","carp","historical","CDFW"],
+    locations: ["lake","schindler"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17429"
+  },
+  {
+    title: "The Fishery of Clear Lake, Lake County, California",
+    year: 1951,
+    source: "Garth I. Murphy, California Fish and Game 37(4):439-484",
+    agency: "CDFW",
+    summary: "A broad study of the lake, its fish, and its sport fishery from 1946 to 1950. It explains why stream-spawning native fish, including hitch, dropped sharply in the early 1940s.",
+    takeaways: [
+      "The decline is tied to several dry years combined with heavier irrigation during the war",
+      "In 1949, irrigation cut off Kelsey Creek in May, stranding most of that year's young hitch",
+      "Steady flows into midsummer in 1948 produced a large crop of young hitch",
+      "The hitch crop failed in 1946, 1947, and 1949",
+      "Losing these native fish also meant less food for bass and catfish, which hurt sport fishing"
+    ],
+    tags: ["fishery evaluation","streamflow","water diversions","spawning","decline","kelsey","historical","CDFW"],
+    locations: ["lake","kelsey"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18080"
+  },
+  {
+    title: "Notes on the Biology of the Sacramento Hitch (Lavinia e. exilicauda) of Clear Lake, Lake County, California",
+    year: 1948,
+    source: "Garth I. Murphy, California Fish and Game 34(3)",
+    agency: "CDFW",
+    summary: "An early, detailed study of hitch biology at Clear Lake, covering diet, spawning, growth, and early life. At the time, Clear Lake hitch were classified as Sacramento hitch.",
+    takeaways: [
+      "Adults enter the creeks in late March and early April, after late spring rains",
+      "Locals called the last big storm of the season the \"hitch rain\"",
+      "Spawning success depended completely on stream runoff, so numbers rose and fell sharply",
+      "Young hitch moved to the lake at about one inch long, roughly one month old",
+      "Hitch had apparently not spawned successfully since 1943 or 1944"
+    ],
+    tags: ["life history","spawning","streamflow","diet","historical","CDFW"],
+    locations: ["lake","scotts_sys"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18079"
+  },
+  {
+    title: "The Relationship of Fish to the Clear Lake Gnat, in Clear Lake, California",
+    year: 1943,
+    source: "Lindquist, Deonier & Hancey, California Fish and Game 29(4):196-202",
+    agency: "USDA",
+    summary: "Federal insect researchers examined the stomachs of 355 fish to learn which species help control the Clear Lake gnat.",
+    takeaways: [
+      "17 fish species were recorded in Clear Lake from 1938 to 1941, and 10 species were examined",
+      "Gnats turned up in 36 percent of the hitch stomachs that contained food",
+      "Young hitch, 2 to 3 inches long, ate egg-laying gnats near shore. Larger hitch moved offshore and ate plankton",
+      "White catfish, brown bullhead, and splittail were the main gnat eaters",
+      "The authors warn that losing fish would weaken natural control of the gnat"
+    ],
+    tags: ["Clear Lake gnat","diet","fish community","historical"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18078"
+  },
+  {
+    title: "A Biological Survey of Clear Lake, Lake County",
+    year: 1925,
+    source: "George A. Coleman, California Fish and Game 16(3), 1930 (field work January-April 1925)",
+    summary: "A four-month survey of the lake bottom, plankton, plants, and fish, based at Clear Lake Park in early 1925.",
+    takeaways: [
+      "Hitch was described as the most abundant fish in the area's lakes, including Blue Lakes",
+      "Hitch entered all the creeks in March to spawn on shallow riffles, in numbers so thick it was hard to step without treading on them",
+      "The author called hitch excellent eating and wanted more people to use them",
+      "Tribal communities dried large quantities of blackfish each year for food"
+    ],
+    tags: ["general survey","habitat","plankton","spawning","historical"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18077"
+  },
+  {
+    title: "List of the Fishes Inhabiting Clear Lake, California",
+    year: 1895,
+    source: "Jordan & Gilbert, Bulletin of the United States Fish Commission",
+    agency: "U.S. Fish Commission",
+    summary: "An early scientific list of Clear Lake's fish, from two leading fish scientists of the time. It includes 13 native fish plus introduced species.",
+    takeaways: [
+      "Hitch, also recorded as \"chy,\" was very common and reached 14 inches long",
+      "Sacramento blackfish was the most common fish and was widely eaten",
+      "Sacramento perch was becoming scarcer, which the authors blamed on carp",
+      "Carp and catfish were already very common"
+    ],
+    tags: ["fish community","native species","invasive species","carp","history","historical"],
+    locations: ["lake","kelsey"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18076"
+  },
+  {
+    title: "Report of Operations in California in 1873. A. Clear Lake",
+    year: 1873,
+    source: "Livingston Stone, U.S. Commission of Fish and Fisheries (published 1876)",
+    agency: "U.S. Fish Commission",
+    summary: "One of the earliest written accounts of Clear Lake's fish. Stone was on Kelsey Creek in early 1873 to help set up a hatchery for lake whitefish brought from the Great Lakes.",
+    takeaways: [
+      "Spring spawning runs filled Kelsey Creek and other tributaries so densely that it was hard to ford them on horseback",
+      "Tribal communities dried hitch for food, sometimes covering an acre or two of ground",
+      "Stone listed \"hitch\" and \"chy\" as two different fish. Later accounts treat them as one",
+      "About 25,000 whitefish were hatched and released into the lake",
+      "Trout were already declining quickly from fishing on their spawning grounds"
+    ],
+    tags: ["history","spawning","tribal","fish community","historical"],
+    locations: ["lake","kelsey"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/4182"
+  },
+
+  /* ─────────────────────────────────────────
      POLICY / LISTINGS
   ───────────────────────────────────────── */
   {
+    title: "Settlement Sets June 2028 Deadline for a Final Federal Listing Decision",
+    year: 2026,
+    source: "Center for Biological Diversity v. U.S. Fish and Wildlife Service, U.S. District Court, Northern District of California (filed November 25, 2026)",
+    agency: "Center for Biological Diversity",
+    summary: "The agreement that resolves the 2026 lawsuit over the overdue final listing rule. It gives the U.S. Fish and Wildlife Service until June 21, 2028, to send its decision on the Clear Lake hitch to the Federal Register.",
+    takeaways: [
+      "The Service must submit its determination on or before June 21, 2028",
+      "The agreement sets a date, not an outcome. It does not require the Service to list the hitch",
+      "The deadline can be extended for a lapse in federal funding, or changed by the court for good cause"
+    ],
+    tags: ["federal listing","ESA","USFWS","policy","settlement"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/18230",
+    links: [
+      { label: "Settlement agreement", url: "https://www.lakecountyca.gov/DocumentCenter/View/18230" },
+      { label: "Press release", url: "https://biologicaldiversity.org/w/news/press-releases/legal-agreement-requires-final-decision-to-protect-californias-clear-lake-hitch-2026-11-30/" }
+    ]
+  },
+  {
+    title: "Clear Lake Watershed and Chi Co-Management Agreement",
+    year: 2026,
+    source: "California Natural Resources Agency, news release (September 11, 2026)",
+    agency: "CNRA",
+    summary: "Tribal, state, and local governments signed an agreement at Big Valley Rancheria to manage and restore the Clear Lake watershed together, including recovery of the chi (Clear Lake hitch).",
+    takeaways: [
+      "Brings together 23 government parties under one shared framework",
+      "The state calls it California's first watershed co-management agreement since AB 1284 passed in 2024",
+      "Goals include better water quality, restored habitat, and stronger native fish populations",
+      "An oxygenation project in the Oaks Arm and an algae harvesting project were marked the same day"
+    ],
+    tags: ["policy","tribal","co-management","conservation","water quality","habitat"],
+    locations: ["lake"],
+    url: "https://resources.ca.gov/Newsroom/Page-Content/News-List/Tribes-California-and-local-governments-sign-historic-agreement",
+    links: [
+      { label: "View news release", url: "https://resources.ca.gov/Newsroom/Page-Content/News-List/Tribes-California-and-local-governments-sign-historic-agreement" }
+    ]
+  },
+  {
+    title: "State Commission Letter Supporting Federal Listing of the Clear Lake Hitch",
+    year: 2024,
+    source: "California Fish and Game Commission, letter to USFWS (December 24, 2024)",
+    agency: "California Fish and Game Commission",
+    summary: "The state commission urged the U.S. Fish and Wildlife Service to protect the hitch under the federal Endangered Species Act as soon as possible.",
+    takeaways: [
+      "Credits emergency measures since 2022 and a very wet 2023 with averting extinction",
+      "Says too few young hitch are still surviving to sustain the species",
+      "Describes state, tribal, and local work since the first hitch summit in December 2022"
+    ],
+    tags: ["federal listing","ESA","policy"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17852",
+    links: [
+      { label: "View letter", url: "https://www.lakecountyca.gov/DocumentCenter/View/17852" }
+    ]
+  },
+  {
+    title: "Species Status Assessment for the Clear Lake Hitch, Version 2.1",
+    year: 2024,
+    source: "U.S. Fish and Wildlife Service (October 2024)",
+    agency: "USFWS",
+    summary: "The federal scientific review behind the 2025 proposal to list the hitch as threatened. It covers hitch biology, habitat needs, threats, and possible futures.",
+    takeaways: [
+      "Identifies two reproducing populations: Clear Lake with its tributaries, and Thurston Lake",
+      "Because the range is so small, one large event could affect both populations at once",
+      "Threats include lost spawning streams, lost wetlands and tules, poor lake water quality, and introduced species",
+      "There is still no statistically valid estimate of the total population"
+    ],
+    tags: ["federal listing","ESA","USFWS","SSA","habitat","population","threats"],
+    locations: ["lake","thurston"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/15842"
+  },
+  {
+    title: "Emergency Information Order Regulations for the Clear Lake Watershed",
+    year: 2023,
+    source: "State Water Resources Control Board, Resolution No. 2023-0044 (December 2023)",
+    agency: "SWRCB",
+    summary: "Emergency rules that let the State Water Board require water users in the Clear Lake watershed, including groundwater pumpers, to report how they use water.",
+    takeaways: [
+      "The information helps show how pumping and other water use affect creek flows during hitch spawning and migration",
+      "The board names lack of water in spawning creeks as a primary threat to hitch survival",
+      "The rules were set to last one year unless renewed",
+      "Work focused on Cole, Kelsey, Adobe, Manning, Scotts, and Middle creeks"
+    ],
+    tags: ["policy","emergency","groundwater","streamflow","drought"],
+    locations: ["kelsey","adobe","cole","manning","scotts_sys"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17884"
+  },
+  {
+    title: "Executive Order N-5-23: Protecting Flows for Clear Lake Hitch and Other Native Fish",
+    year: 2023,
+    source: "Governor Gavin Newsom, State of California (March 24, 2023)",
+    agency: "State of California",
+    summary: "A statewide drought order that also directs state agencies to study and protect the stream flows that hitch need.",
+    takeaways: [
+      "Directs the State Water Board and CDFW to evaluate minimum flows for hitch and other native fish",
+      "Asks agencies to work with tribes and water users on voluntary steps first",
+      "If voluntary steps fall short, the board must consider emergency flow rules",
+      "Led to CDFW's 2026 instream flow evaluation"
+    ],
+    tags: ["policy","emergency","drought","streamflow"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17883",
+    links: [
+      { label: "View order", url: "https://www.lakecountyca.gov/DocumentCenter/View/17883" }
+    ]
+  },
+  {
+    title: "Requests for Emergency Federal Listing of the Clear Lake Hitch",
+    year: 2022,
+    source: "California Fish and Game Commission (November 3, 2022); Center for Biological Diversity and four tribes (December 5, 2022)",
+    agency: "California Fish and Game Commission / Center for Biological Diversity",
+    summary: "Two letters asking the U.S. Fish and Wildlife Service to use its emergency powers to protect the hitch before the 2023 spawning season.",
+    takeaways: [
+      "Both letters say hitch had not spawned successfully since 2017",
+      "With a lifespan of about six years, the 2023 season was seen as critical to survival",
+      "Big Valley, Robinson Rancheria, Habematolel Pomo of Upper Lake, and Scotts Valley joined the December request"
+    ],
+    tags: ["federal listing","ESA","policy","emergency","tribal","drought"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17855",
+    links: [
+      { label: "Commission letter", url: "https://www.lakecountyca.gov/DocumentCenter/View/17855" },
+      { label: "Emergency listing request", url: "https://www.lakecountyca.gov/DocumentCenter/View/17854" }
+    ]
+  },
+  {
+    title: "Settlement Requiring a New Federal Listing Decision for the Clear Lake Hitch",
+    year: 2022,
+    source: "Center for Biological Diversity v. U.S. Fish and Wildlife Service, U.S. District Court, Northern District of California (April 14, 2022)",
+    agency: "Center for Biological Diversity",
+    summary: "The agreement that ended the 2021 lawsuit. The U.S. Fish and Wildlife Service agreed to reconsider its 2020 decision not to list the hitch.",
+    takeaways: [
+      "Set a deadline of January 12, 2025, for a new 12-month finding",
+      "The Service agreed to ask tribes, agencies, and scientists for updated information",
+      "Led to the January 2025 proposal to list the hitch as threatened"
+    ],
+    tags: ["federal listing","ESA","USFWS","policy","settlement"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/5934",
+    links: [
+      { label: "View agreement", url: "https://www.lakecountyca.gov/DocumentCenter/View/5934" }
+    ]
+  },
+  {
+    title: "Lawsuit Challenging the Denial of Federal Protection for the Clear Lake Hitch",
+    year: 2021,
+    source: "Center for Biological Diversity, notice of intent (February 25, 2021) and complaint (August 17, 2021)",
+    agency: "Center for Biological Diversity",
+    summary: "The Center for Biological Diversity sued the U.S. Fish and Wildlife Service over its December 2020 finding that the hitch did not warrant federal protection.",
+    takeaways: [
+      "Argues the finding ignored the best available science, including the Service's own assessment",
+      "States that 92 percent of historical stream spawning habitat can no longer be used",
+      "These documents give the plaintiff's side of the case, not a court ruling. The case settled in April 2022"
+    ],
+    tags: ["federal listing","ESA","USFWS","policy","lawsuit"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/5935",
+    links: [
+      { label: "Notice of intent", url: "https://www.lakecountyca.gov/DocumentCenter/View/5935" },
+      { label: "Complaint", url: "https://www.lakecountyca.gov/DocumentCenter/View/17880" }
+    ]
+  },
+  {
+    title: "12-Month Finding: Federal Listing of the Clear Lake Hitch Not Warranted",
+    year: 2020,
+    source: "U.S. Fish and Wildlife Service, Federal Register 85 FR 78029 (December 3, 2020)",
+    agency: "USFWS",
+    summary: "The U.S. Fish and Wildlife Service decided that the hitch did not need protection as an endangered or threatened species. The hitch was one of 11 species covered in the same notice.",
+    takeaways: [
+      "The Service cited the hitch's long life span, high egg production, and flexible spawning habits",
+      "It did not expect the hitch to be in danger of extinction within 50 years",
+      "It also pointed to protection under the state Endangered Species Act and local ordinances",
+      "The finding was challenged in court in 2021 and later reconsidered"
+    ],
+    tags: ["federal listing","ESA","USFWS","policy","12-month finding"],
+    locations: ["lake","thurston"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/5938",
+    links: [
+      { label: "USFWS finding", url: "https://www.lakecountyca.gov/DocumentCenter/View/5938" },
+      { label: "Federal Register", url: "https://www.lakecountyca.gov/DocumentCenter/View/17868" }
+    ]
+  },
+  {
+    title: "Lawsuit over Overdue Federal Decisions for the Clear Lake Hitch and Other Species",
+    year: 2020,
+    source: "Center for Biological Diversity, notice of intent (November 20, 2019) and complaint (February 27, 2020)",
+    agency: "Center for Biological Diversity",
+    summary: "A nationwide lawsuit over missed Endangered Species Act deadlines for more than 200 species, including the Clear Lake hitch.",
+    takeaways: [
+      "Asked the court to order 12-month findings for 231 species waiting on listing decisions",
+      "Says the Service faced a backlog of more than 500 species",
+      "These documents give the plaintiff's side of the case, not a court ruling"
+    ],
+    tags: ["federal listing","ESA","USFWS","policy","lawsuit"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17882",
+    links: [
+      { label: "Notice of intent", url: "https://www.lakecountyca.gov/DocumentCenter/View/17882" },
+      { label: "Complaint", url: "https://www.lakecountyca.gov/DocumentCenter/View/17881" }
+    ]
+  },
+  {
+    title: "Information to Aid the Listing Decision and Critical Habitat Designation of the Clear Lake Hitch",
+    year: 2018,
+    source: "U.S. Geological Survey, final report prepared for USFWS (December 2018)",
+    agency: "USGS",
+    summary: "USGS gathered new information for the federal listing decision, including summer netting across the lake and chemical tracing of where hitch were born.",
+    takeaways: [
+      "577 hitch were caught in 504 gill net sets during the summers of 2017 and 2018",
+      "Hitch was the most abundant species netted in 2018. The authors note that gear and timing probably played a part",
+      "Very few juveniles were found in 2018, a sign of poor reproduction or survival",
+      "Low-oxygen water was widespread near the lake bottom in both summers",
+      "Ear bone chemistry traced adult hitch back to several different groups of streams"
+    ],
+    tags: ["federal listing","ESA","USGS","population","habitat","dissolved oxygen","strontium isotopes","gillnet survey"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/5939"
+  },
+  {
+    title: "Regulation Adding the Clear Lake Hitch to California's Threatened Species List",
+    year: 2016,
+    source: "California Code of Regulations, Title 14, Section 670.5(b)(2)(F) (filed November 29, 2016)",
+    agency: "California Fish and Game Commission",
+    summary: "The final step in the state listing. The regulation names the Clear Lake hitch as a threatened species and took effect January 1, 2017.",
+    takeaways: [
+      "Filed November 29, 2016, and in effect from January 1, 2017",
+      "Lists the hitch under threatened fishes at subsection (b)(2)(F)"
+    ],
+    tags: ["state listing","CESA","CA threatened","policy","regulation"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17896",
+    links: [
+      { label: "2016 register", url: "https://www.lakecountyca.gov/DocumentCenter/View/17896" },
+      { label: "Current regulation", url: "https://govt.westlaw.com/calregs/Document/I0949045066FB11F0A66B9AFD44C4E698?transitionType=Default&contextData=(sc.Default)" }
+    ]
+  },
+  {
+    title: "State Commission Adopts the Clear Lake Hitch Threatened Listing",
+    year: 2016,
+    source: "California Fish and Game Commission, meeting of February 10-11, 2016",
+    agency: "California Fish and Game Commission",
+    summary: "The meeting where the commission adopted regulations adding the Clear Lake hitch to the state's list of threatened species.",
+    takeaways: [
+      "The listing was item 27 on the agenda, on the consent calendar",
+      "A recording of the February 11 meeting is available from CAL-SPAN"
+    ],
+    tags: ["state listing","CESA","CA threatened","policy"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17875",
+    links: [
+      { label: "Agenda", url: "https://www.lakecountyca.gov/DocumentCenter/View/17875" },
+      { label: "Meeting video", url: "https://cal-span.org/meeting/cfg_20160211/" }
+    ]
+  },
+  {
+    title: "Proposed Regulation to Add the Clear Lake Hitch to California's Threatened Species List",
+    year: 2015,
+    source: "California Fish and Game Commission (December 18, 2015); California Regulatory Notice Register 2015, No. 52-Z",
+    agency: "California Fish and Game Commission",
+    summary: "The formal notice proposing to write the hitch's threatened status into state regulations, following the commission's 2014 decision.",
+    takeaways: [
+      "Names four main threats: habitat loss or change, predation, competition, and climate change",
+      "Set a public hearing for February 11, 2016, in Sacramento",
+      "The commission expected no significant statewide economic impact"
+    ],
+    tags: ["state listing","CESA","policy","regulation"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17877",
+    links: [
+      { label: "Commission notice", url: "https://www.lakecountyca.gov/DocumentCenter/View/17877" },
+      { label: "Notice Register", url: "https://www.lakecountyca.gov/DocumentCenter/View/17876" }
+    ]
+  },
+  {
+    title: "90-Day Finding: Federal Listing of the Clear Lake Hitch May Be Warranted",
+    year: 2015,
+    source: "U.S. Fish and Wildlife Service, Federal Register 80 FR 19259 (April 10, 2015)",
+    agency: "USFWS",
+    summary: "The first federal response to the 2012 petition. The U.S. Fish and Wildlife Service found enough evidence to start a full status review of the hitch.",
+    takeaways: [
+      "Found that the petition presented substantial information that listing may be warranted",
+      "Opened a status review and asked the public for information",
+      "This was a first screening step, not a decision to list"
+    ],
+    tags: ["federal listing","ESA","USFWS","policy","90-day finding"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17864",
+    links: [
+      { label: "USFWS finding", url: "https://www.lakecountyca.gov/DocumentCenter/View/17864" },
+      { label: "Federal Register", url: "https://www.lakecountyca.gov/DocumentCenter/View/17863" }
+    ]
+  },
+  {
+    title: "State Finding that Listing the Clear Lake Hitch as Threatened Is Warranted",
+    year: 2014,
+    source: "California Fish and Game Commission, notice of findings; California Regulatory Notice Register 2014, No. 52-Z",
+    agency: "California Fish and Game Commission",
+    summary: "The commission's formal findings from its August 6, 2014, decision that the Clear Lake hitch should be listed as threatened under the California Endangered Species Act.",
+    takeaways: [
+      "Found the hitch likely to become in serious danger of extinction without state protection",
+      "Names habitat loss, predation, and competition among the causes",
+      "Notes that wetlands juvenile hitch depend on were drained and filled for towns and farms",
+      "The listing was written into state regulations in 2016"
+    ],
+    tags: ["state listing","CESA","CA threatened","policy","threats"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17848",
+    links: [
+      { label: "Commission findings", url: "https://www.lakecountyca.gov/DocumentCenter/View/17848" },
+      { label: "Notice Register", url: "https://www.lakecountyca.gov/DocumentCenter/View/17847" }
+    ]
+  },
+  {
+    title: "Clear Lake Hitch Declared a Candidate Species under the California Endangered Species Act",
+    year: 2013,
+    source: "California Fish and Game Commission, notice of findings (March 2013); California Regulatory Notice Register 2013, No. 12-Z",
+    agency: "California Fish and Game Commission",
+    summary: "The commission accepted the listing petition at its March 6, 2013, meeting and declared the hitch a candidate species.",
+    takeaways: [
+      "Candidate species receive the same protection from take as listed species",
+      "Gave the Department of Fish and Wildlife one year to report on whether listing was warranted"
+    ],
+    tags: ["state listing","CESA","candidate species","policy"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17869",
+    links: [
+      { label: "Commission notice", url: "https://www.lakecountyca.gov/DocumentCenter/View/17869" },
+      { label: "Notice Register", url: "https://www.lakecountyca.gov/DocumentCenter/View/17871" }
+    ]
+  },
+  {
+    title: "CDFW Evaluation of the Petition to List the Clear Lake Hitch as Threatened",
+    year: 2013,
+    source: "California Department of Fish and Wildlife, report to the Fish and Game Commission (January 2013)",
+    agency: "CDFW",
+    summary: "The department's first review of the state listing petition. It recommended that the commission accept the petition and consider the listing.",
+    takeaways: [
+      "Found enough scientific information to indicate that listing may be warranted",
+      "Pointed to the decline from historical numbers and the loss of spawning habitat as the most critical factors",
+      "Cautioned that data on past and current population size was limited"
+    ],
+    tags: ["state listing","CESA","policy","CDFW","population decline"],
+    locations: ["lake"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17862"
+  },
+  {
+    title: "Petition to List the Clear Lake Hitch as Threatened under the California Endangered Species Act",
+    year: 2012,
+    source: "Center for Biological Diversity (September 25, 2012); California Regulatory Notice Register 2012, No. 41-Z",
+    agency: "Center for Biological Diversity",
+    summary: "The petition that began the state listing process, with the official notice that the commission had received it.",
+    takeaways: [
+      "Describes the drop from massive historical spawning runs to a small fraction of that number",
+      "Cites blocked and degraded streams, lost wetlands, water diversions, introduced fish, and pollution",
+      "Notice of the petition was published in October 2012"
+    ],
+    tags: ["state listing","CESA","petition","policy","population decline"],
+    locations: ["lake","kelsey","adobe"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/5937",
+    links: [
+      { label: "Petition", url: "https://www.lakecountyca.gov/DocumentCenter/View/5937" },
+      { label: "Notice of receipt", url: "https://www.lakecountyca.gov/DocumentCenter/View/17895" }
+    ]
+  },
+  {
+    title: "Petition to List the Clear Lake Hitch as Endangered or Threatened under the Federal Endangered Species Act",
+    year: 2012,
+    source: "Center for Biological Diversity (September 25, 2012)",
+    agency: "Center for Biological Diversity",
+    summary: "The petition that began the federal listing process, sent to the U.S. Fish and Wildlife Service on the same day as the state petition.",
+    takeaways: [
+      "Says hitch fell from millions of spawners historically to a few thousand",
+      "Says only Kelsey and Adobe creeks still had significant spawning in recent years",
+      "Cites lost habitat, migration barriers, water pumping, introduced fish, pollution, and climate change"
+    ],
+    tags: ["federal listing","ESA","petition","policy","population decline"],
+    locations: ["lake","kelsey","adobe"],
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17856",
+    links: [
+      { label: "View petition", url: "https://www.lakecountyca.gov/DocumentCenter/View/17856" }
+    ]
+  },
+  {
     title: "Lawsuit Seeking a Final Federal Listing Decision for the Clear Lake Hitch",
     year: 2026,
-    source: "Center for Biological Diversity, press release (April 2026)",
+    source: "Center for Biological Diversity, notice of intent (February 3, 2026) and complaint (April 21, 2026)",
     agency: "Center for Biological Diversity",
     summary: "The Center for Biological Diversity sued the U.S. Fish & Wildlife Service after the January 16, 2026 deadline for a final decision on the proposed threatened listing passed without a final rule.",
     takeaways: [
       "The complaint asks the court to order the Service to issue a final listing rule by a set date",
-      "This is the plaintiff's account of the case, not a court ruling or agency finding"
+      "These documents give the plaintiff's side of the case, not a court ruling or agency finding",
+      "A settlement filed in November 2026 set a June 21, 2028, deadline for the decision"
     ],
     tags: ["federal listing","ESA","USFWS","policy","lawsuit"],
     locations: ["lake"],
-    url: "https://biologicaldiversity.org/w/news/press-releases/lawsuit-seeks-endangered-species-protection-for-californias-clear-lake-hitch-2026-04-21/"
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17867",
+    links: [
+      { label: "Notice of intent", url: "https://www.lakecountyca.gov/DocumentCenter/View/17866" },
+      { label: "Complaint", url: "https://www.lakecountyca.gov/DocumentCenter/View/17867" },
+      { label: "Press release", url: "https://biologicaldiversity.org/w/news/press-releases/lawsuit-seeks-endangered-species-protection-for-californias-clear-lake-hitch-2026-04-21/" }
+    ]
   },
   {
     title: "Proposed Rule: Threatened Species Status for Clear Lake Hitch Under the Federal ESA",
@@ -933,7 +1734,7 @@ export const ARCHIVE: ArchiveEntry[] = [
     ],
     tags: ["policy","emergency","drought","Lake County","conservation"],
     locations: ["lake"],
-    url: "https://www.lakecountyca.gov/1450/Clear-Lake-Hitch"
+    url: "https://www.lakecountyca.gov/DocumentCenter/View/17853"
   },
   {
     title: "Clear Lake Hitch: CDFW Status Review and California Threatened Listing",

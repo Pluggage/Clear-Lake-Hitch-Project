@@ -11,7 +11,7 @@ export const faqItems: { q: string; a: string; links?: { text: string; href: str
   },
   {
     q: "How endangered is the hitch right now?",
-    a: "It has been listed as Threatened under the California Endangered Species Act since 2014, and in January 2025 the U.S. Fish & Wildlife Service proposed listing it as Threatened under the federal Endangered Species Act. A final decision was due in January 2026 and had not been published as of November 2026; a lawsuit filed in April 2026 seeks to compel one. USGS gillnet surveys documented a 96% decline in relative abundance between 2017 and 2022, and the federal Species Status Assessment found the hitch at high risk of extinction within 50 years under most scenarios. In February 2023, Lake County declared a local state of emergency, the first ever for a fish species in the county.",
+    a: "It has been listed as Threatened under the California Endangered Species Act since 2014, and in January 2025 the U.S. Fish & Wildlife Service proposed listing it as Threatened under the federal Endangered Species Act. A final decision was due in January 2026 but was not issued. Under a November 2026 settlement of a lawsuit over the delay, the Service has until June 21, 2028, to make one. USGS gillnet surveys documented a 96% decline in relative abundance between 2017 and 2022, and the federal Species Status Assessment found the hitch at high risk of extinction within 50 years under most scenarios. In February 2023, Lake County declared a local state of emergency, the first ever for a fish species in the county.",
   },
   {
     q: "Is it legal to catch, keep, or handle a Clear Lake hitch?",

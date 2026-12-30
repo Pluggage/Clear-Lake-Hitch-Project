@@ -38,6 +38,9 @@
 .archive-page .filter-option .check { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 9px; flex-shrink: 0; transition: all .12s; }
 .archive-page .filter-option.on .check { background: var(--lake); border-color: var(--lake); color: #fff; }
 .archive-page .filter-count { font-size: .68rem; background: var(--lake); color: #fff; border-radius: 10px; padding: 1px 6px; margin-left: 2px; font-weight: 700; }
+.archive-page .sort-control { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.archive-page .sort-control select { padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font: inherit; color: var(--text); cursor: pointer; }
+.archive-page .sort-control select:focus-visible { outline: 2px solid var(--lake); outline-offset: 1px; }
 .archive-page .results-count { font-size: .76rem; color: var(--muted); margin-top: .6rem; }
 
 /* ARCHIVE LIST */
@@ -55,6 +58,7 @@
 .archive-page .etag { font-size: .68rem; font-weight: 600; padding: 3px 9px; border-radius: 12px; background: var(--sand); color: var(--muted); border: 1px solid var(--border); text-transform: lowercase; }
 .archive-page .etag.loc { background: #e8f5eb; color: var(--green); border-color: rgba(45,122,58,.15); }
 .archive-page .etag.agency { background: #d6eaf8; color: #0d4a72; border-color: rgba(26,111,168,.2); margin-bottom: 6px; display: inline-block; }
+.archive-page .entry-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .archive-page .entry-link { display: inline-flex; align-items: center; gap: 5px; font-size: .84rem; color: var(--lake); font-weight: 600; text-decoration: none; padding: 6px 14px; border-radius: 8px; border: 1.5px solid var(--lake); transition: all .15s; }
 .archive-page .entry-link:hover { background: var(--lake); color: #fff; }
 
@@ -77,5 +81,6 @@
   .archive-page .archive-list { padding: 1rem 1.2rem 3rem; }
   .archive-page .archive-entry { padding: 1.2rem; }
   .archive-page .entry-top { flex-direction: column; gap: .4rem; }
+  .archive-page .sort-control { margin-left: 0; }
   .archive-page .add-guide { padding: 0 1.2rem 2rem; }
 }
