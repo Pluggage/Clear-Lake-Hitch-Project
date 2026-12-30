@@ -10,7 +10,7 @@ import '@/components/creek/creek-detail.css'
 export const metadata: Metadata = {
   title: 'Forbes Creek',
   description:
-    "Forbes Creek is Lakeport's hitch spawning stream — a 4.7-mile west-shore tributary confirmed active in the 2025 survey. Recent survey record, barriers, and field photos.",
+    "Forbes Creek is Lakeport's hitch spawning stream — a 4.7-mile west-shore tributary confirmed active in the 2026 survey. Recent survey record, barriers, and field photos.",
   alternates: { canonical: '/forbes' },
 }
 
@@ -37,8 +37,8 @@ export default function ForbesPage() {
                 <span className="hero-badge b-blue">West Shore</span>
               </div>
               <h1>Forbes Creek<br /><em>Lakeport&apos;s Hitch Stream</em></h1>
-              <p className="hero-sub">A 4.7-mile stream entering Clear Lake at Lakeport on the west shore. One of the most accessible spawning tributaries, confirmed active in the 2025 WPD survey with 1,567 fish counted lake-wide. Site documented during the March 2026 field visit; 2026 spawn data pending.</p>
-              <div style={{ marginTop: '.6rem', fontSize: '.78rem', color: 'rgba(255,255,255,.65)', letterSpacing: '.04em' }}>Last updated: March 2026 field visit · 2026 spawn season active</div>
+              <p className="hero-sub">A 4.7-mile stream entering Clear Lake at Lakeport on the west shore. One of the most accessible spawning tributaries, confirmed active every year from 2024 to 2026. In March 2026, hitch spawned just below the Highway 29 culvert.</p>
+              <div style={{ marginTop: '.6rem', fontSize: '.78rem', color: 'rgba(255,255,255,.65)', letterSpacing: '.04em' }}>Last updated: December 2026 · 2026 survey results</div>
               <div className="hero-btns">
                 <a href="#conditions" className="btn btn-white">Creek Conditions</a>
                 <a href="#timeline" className="btn btn-outline">Survey History</a>
@@ -66,8 +66,8 @@ export default function ForbesPage() {
         <div className="stats-bar">
           <div className="stats-inner">
             <div className="stat"><div className="stat-num">4.7</div><div className="stat-label">Miles · west shore stream</div></div>
-            <div className="stat"><div className="stat-num g">1,567</div><div className="stat-label">2025 lake-wide hitch count</div></div>
-            <div className="stat"><div className="stat-num">2025</div><div className="stat-label">Latest confirmed spawning year</div></div>
+            <div className="stat"><div className="stat-num g">27</div><div className="stat-label">Adults at the 2026 District site</div></div>
+            <div className="stat"><div className="stat-num">2026</div><div className="stat-label">Latest confirmed spawning year</div></div>
             <div className="stat"><div className="stat-num qual">Lakeport</div><div className="stat-label">Adjacent community</div></div>
           </div>
         </div>
@@ -104,7 +104,7 @@ export default function ForbesPage() {
               <h2 className="section-h2l" style={{ marginTop: '.6rem' }}>Hitch in the Heart of Lake County</h2>
               <div className="about-grid">
                 <div className="prose">
-                  <p>Forbes Creek is one of the few hitch spawning tributaries that runs directly through an incorporated city. The creek enters Clear Lake at Lakeport, the Lake County seat, making it one of the most publicly accessible spawning streams in the watershed. Forbes was confirmed active in the 2025 Lake County WPD survey, contributing to a lake-wide hitch count of 1,567, among the strongest tributary seasons on record. The 2026 survey window is currently open; this site was field-documented in March 2026.</p>
+                  <p>Forbes Creek is one of the few hitch spawning tributaries that runs directly through an incorporated city. The creek enters Clear Lake at Lakeport, the Lake County seat, making it one of the most publicly accessible spawning streams in the watershed. Lake County WPD counted 209 adults at its survey site in 2025 and 27 in 2026. The 2026 run came about four weeks earlier, and more hitch were seen spawning upstream, outside the counted site.</p>
                   <p>At 4.7 miles, Forbes is a modest-length stream. Its urban and peri-urban passage means it crosses roads and developed land before reaching the lake, introducing potential barriers and water quality pressures not present in more rural systems. Historic flow cutoff timing (like the May 28, 2024 dry-down) can compress the juvenile rearing window in drought-influenced years.</p>
                   <div className="pull-quote">Forbes is one of the few spawning creeks that runs straight through a city. Each spring the hitch move up it through Lakeport, past parks and road crossings, right to the lake&apos;s edge.</div>
                 </div>
@@ -132,9 +132,9 @@ export default function ForbesPage() {
           <aside className="sidebar">
             <div className="side-card dark">
               <h3>Current Status</h3>
-              <div className="side-row"><span className="side-lbl">Spawning</span><span className="side-val g">Active, 2025 confirmed</span></div>
-              <div className="side-row"><span className="side-lbl">2025 lake count</span><span className="side-val g">1,567</span></div>
-              <div className="side-row"><span className="side-lbl">2026 status</span><span className="side-val">Survey open · pending</span></div>
+              <div className="side-row"><span className="side-lbl">Spawning</span><span className="side-val g">Active, 2026 confirmed</span></div>
+              <div className="side-row"><span className="side-lbl">2026 District count</span><span className="side-val g">27 adults</span></div>
+              <div className="side-row"><span className="side-lbl">2025 District count</span><span className="side-val">209 adults</span></div>
               <div className="side-row"><span className="side-lbl">Near</span><span className="side-val">Lakeport, CA</span></div>
             </div>
             <div className="side-card">
@@ -150,7 +150,7 @@ export default function ForbesPage() {
               <h3>Creek Profile</h3>
               <div className="side-row"><span className="side-lbl">Length</span><span className="side-val">4.7 miles</span></div>
               <div className="side-row"><span className="side-lbl">Shore</span><span className="side-val">West · Lakeport</span></div>
-              <div className="side-row"><span className="side-lbl">Latest survey</span><span className="side-val g">2025 confirmed</span></div>
+              <div className="side-row"><span className="side-lbl">Latest survey</span><span className="side-val g">2026 confirmed</span></div>
               <div className="side-row"><span className="side-lbl">Last documented</span><span className="side-val">March 2026</span></div>
             </div>
             <div className="side-card">

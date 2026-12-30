@@ -23,7 +23,7 @@ function matchesFilter(c: Creek, f: FilterKey): boolean {
   switch (f) {
     case 'all': return true
     case 'priority': return PRIORITY.has(c.name)
-    case 'active': return c.status === 'active'
+    case 'active': return c.status === 'active' || c.tags.some((t) => t.variant === 'active')
     case 'restoration': return c.tags.some((t) => t.variant === 'restore')
     case 'concern': return c.status === 'concern' || c.tags.some((t) => t.variant === 'concern')
   }

@@ -38,6 +38,7 @@ export const barriers: { tag: string; tagClass: 'good' | 'warn' | 'critical'; ti
 ]
 
 export const survey: { year: string; status: string; badge?: string; statusClass: 'g' | 'a' | 'r'; count: string; notes: string }[] = [
+  { year: '2026', status: 'None seen by volunteers', statusClass: 'a', count: 'N/A', notes: 'Volunteer survey, Mar 9 to May 17. It began after the run had started, and CDFW results are not included' },
   { year: '2025', status: 'Confirmed', statusClass: 'g', count: '1,567', notes: 'Among leading tributaries' },
   { year: '2024', status: 'Confirmed', statusClass: 'g', count: '1,042', notes: 'Federal ESA listing proposed Jan 2025' },
   { year: '2023', status: 'Confirmed', statusClass: 'g', count: '2,548 ★', notes: 'Record year after heavy winter rains' },

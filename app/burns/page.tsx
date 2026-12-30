@@ -81,7 +81,7 @@ export default function BurnsPage() {
             <div className="pop-header" style={{ marginTop: '.6rem' }}>
               <div className="pop-title">Burns Valley Creek: 2024 Juvenile Output</div>
             </div>
-            <p style={{ color: 'var(--muted)', fontSize: '.9rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>In 2024, Burns Valley Creek produced the strongest documented juvenile output of any surveyed tributary. Lake County WPD recorded counts across three life stages (larvae, juveniles, and adults) in the same survey window.</p>
+            <p style={{ color: 'var(--muted)', fontSize: '.9rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>In 2024, Burns Valley Creek produced the strongest documented juvenile output of any surveyed tributary. Lake County WPD recorded both larvae and juveniles in the same survey window. No adult hitch were seen here in District surveys from 2024 to 2026.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(160px,1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
               <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: 12, padding: '1.1rem', textAlign: 'center', borderTop: '4px solid var(--green)' }}>
                 <div style={{ fontSize: '2rem', fontWeight: 800, color: 'var(--green)', lineHeight: 1 }}>~4,000</div>
@@ -101,7 +101,7 @@ export default function BurnsPage() {
             </div>
             <div style={{ background: 'var(--green-light)', borderLeft: '4px solid var(--green)', borderRadius: '0 10px 10px 0', padding: '1rem 1.2rem' }}>
               <strong style={{ fontSize: '.88rem', color: 'var(--text)' }}>Why this matters:</strong>
-              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginTop: '.3rem', lineHeight: 1.6 }}>Adult spawner counts tell you fish are there. Juvenile and larvae counts tell you reproduction actually succeeded. Burns Valley Creek in 2024 showed both, making it one of the strongest signs of real population productivity in recent monitoring data.</p>
+              <p style={{ fontSize: '.85rem', color: 'var(--muted)', marginTop: '.3rem', lineHeight: 1.6 }}>Adult spawner counts tell you fish are there. Juvenile and larvae counts tell you reproduction actually succeeded. Burns Valley Creek in 2024 showed that second stage in large numbers, making it one of the strongest signs of real population productivity in recent monitoring data.</p>
             </div>
           </div>
         </div>

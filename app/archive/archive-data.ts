@@ -80,7 +80,7 @@ export const ARCHIVE: ArchiveEntry[] = [
     agency: "LCWPD",
     summary: "First year of the District's community science CLH spawner program, deploying 33 trained volunteers across 36 fixed sites on 26 tributaries from March 9 through May 17, 2025. Community scientists collectively observed 3,347 adult hitch, the most geographically comprehensive single-season spawner survey in the program's history.",
     takeaways: [
-      "3,347 adult hitch observed at 9 tributaries: Adobe (3,095), Alley (9), Clover/Diversion (99), Forbes (16), Kelsey (25), Manning (52), Seigler Canyon (5), Thompson (46)",
+      "3,347 adult hitch observed at 9 tributaries: Adobe (3,095), Alley (9), Clover/Diversion (99), Forbes (16), Kelsey (25), Manning (52), Seigler Canyon (1), Thompson (50)",
       "Adobe Creek dominant: site 2 at Big Valley Rd recorded 2,055 adults including back-to-back 1,000-fish counts on March 25 and April 8",
       "33 community scientists trained in two workshops (Feb 27 and March 5, 2025); three private property sites added via landowner commitment",
       "No hitch observed at Burns Valley, Clayton, Cole, Cooper, Dayle, Hill, Lucerne, Lyons, McGaugh, Middle, Molesworth, Morrison, or Scotts creeks",

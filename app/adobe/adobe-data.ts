@@ -17,7 +17,7 @@ export const popData: PopPoint[] = [
 ]
 
 export const infoCards: { variant: '' | 'grn' | 'amb' | 'red'; title: string; body: string }[] = [
-  { variant: 'grn', title: '2024 to 2025 Survey Status', body: 'Adult hitch confirmed at Adobe Creek in both CDFW visual surveys. Among the most active tributaries in each season.' },
+  { variant: 'grn', title: '2024 to 2026 Survey Status', body: 'CDFW confirmed adult hitch here in 2024 and 2025. In March 2026, volunteers counted 1,017 adults, most of them at Big Valley Road, the highest count of any creek in the 2026 volunteer survey.' },
   { variant: '', title: 'Location', body: 'Rises in the Mayacamas Mountains · flows through Big Valley agricultural land · enters Clear Lake on south shore near Kelseyville. Highland Creek joins upstream.' },
   { variant: 'amb', title: 'Multiple Passage Barriers', body: 'Several road crossings and culverts in the lower reach documented as fish passage barriers. Exact locations and severity under active assessment by LCWPD.' },
   { variant: '', title: 'Historic Rank', body: 'Most frequented tributary in 2016, 2018, 2022, 2023, and 2025. Only Kelsey Creek rivals Adobe for total spawning importance over the full survey record.' },
@@ -30,6 +30,7 @@ export const barriers: { tag: string; tagClass: 'good' | 'warn' | 'critical'; ti
 ]
 
 export const survey: { year: string; status: string; badge?: string; statusClass: 'g' | 'a' | 'r'; count: string; notes: string }[] = [
+  { year: '2026', status: 'Confirmed', statusClass: 'g', count: 'N/A', notes: 'Volunteers counted 1,017 adults on Mar 9 and Mar 16. The survey began after the run had started' },
   { year: '2025', status: 'Confirmed', statusClass: 'g', count: '1,567', notes: 'Among leading tributaries' },
   { year: '2024', status: 'Confirmed', statusClass: 'g', count: '1,042', notes: 'Federal ESA listing proposed Jan 2025' },
   { year: '2023', status: 'Confirmed', statusClass: 'g', count: '2,548 ★', notes: 'Record year after heavy winter rains' },

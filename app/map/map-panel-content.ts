@@ -25,13 +25,30 @@ export const SURVEY_HTML = `
             <p style="color:#7fa3bd;font-size:12px;margin-top:5px">★ Record. 11-yr avg: 1,032.</p>
           </div>
           <div class="msh">LAKE COUNTY WPD + COMMUNITY SCIENCE</div>
+          <div class="mcard"><h3>Volunteers 2026: 25 Tributaries</h3>
+            <div class="mdr"><span class="mdl">Total adults</span><span class="mdv">1,152</span></div>
+            <div class="mdr"><span class="mdl">Adobe Cr.</span><span class="mdv mdg">1,017</span></div>
+            <div class="mdr"><span class="mdl">Cooper Cr.</span><span class="mdv mdg">54</span></div>
+            <div class="mdr"><span class="mdl">Cole Cr.</span><span class="mdv mdg">52</span></div>
+            <div class="mdr"><span class="mdl">Manning Cr.</span><span class="mdv mdg">25</span></div>
+            <div class="mdr"><span class="mdl">Clover Cr.</span><span class="mdv mdg">2</span></div>
+            <div class="mdr"><span class="mdl">Forbes Cr.</span><span class="mdv mdg">2</span></div>
+            <p style="color:#7fa3bd;font-size:12px;margin-top:5px">Mar 9 to May 17. Spawning began before the survey, so early fish were missed.</p>
+          </div>
+          <div class="mcard"><h3>WPD 2026: 10 Tributaries</h3>
+            <div class="mdr"><span class="mdl">Total adults</span><span class="mdv">131</span></div>
+            <div class="mdr"><span class="mdl">Copsey Cr.</span><span class="mdv mdg">95</span></div>
+            <div class="mdr"><span class="mdl">Forbes Cr.</span><span class="mdv mdg">27</span></div>
+            <div class="mdr"><span class="mdl">Hendricks Cr.</span><span class="mdv mdg">9</span></div>
+            <div class="mdr"><span class="mdl">Pool Cr.</span><span class="mdv mdw">No fish, 3rd year</span></div>
+          </div>
           <div class="mcard"><h3>WPD 2024: 10 Tributaries</h3>
             <div class="mdr"><span class="mdl">Copsey Cr.</span><span class="mdv mdg">Adults Mar to May</span></div>
             <div class="mdr"><span class="mdl">Forbes Cr.</span><span class="mdv mdg">Adults Apr 18</span></div>
             <div class="mdr"><span class="mdl">Hendricks Cr.</span><span class="mdv mdg">Adults Apr 2</span></div>
             <div class="mdr"><span class="mdl">Burns Valley</span><span class="mdv mdg">~4,000 juveniles</span></div>
             <div class="mdr"><span class="mdl">Total larvae YOY</span><span class="mdv">4,554</span></div>
-            <div class="mdr"><span class="mdl">Seigler Canyon</span><span class="mdv mdw">None (~2004)</span></div>
+            <div class="mdr"><span class="mdl">Seigler Canyon</span><span class="mdv mdw">None</span></div>
           </div>
 `
 

@@ -14,6 +14,7 @@ export const barriers: { tag: string; tagClass: 'good' | 'warn' | 'critical'; ti
 ]
 
 export const survey: { year: string; status: string; badge?: string; statusClass: 'g' | 'a' | 'r'; count: string; notes: string }[] = [
+  { year: '2026', status: 'No adults seen', statusClass: 'a', count: 'N/A', notes: 'Checked by both the District and volunteers' },
   { year: '2025', status: 'Surveyed', statusClass: 'g', count: '1,567', notes: 'Lake-wide spawner count; Burns in the WPD survey program' },
   { year: '2024', status: 'Juvenile nursery', statusClass: 'g', count: '1,042', notes: 'Burns documented ~4,000 juvenile hitch and thousands of larvae (Lake County WPD)' },
   { year: '2023', status: 'Record year', statusClass: 'g', count: '2,548 ★', notes: 'Lake-wide record after heavy winter rains' },
